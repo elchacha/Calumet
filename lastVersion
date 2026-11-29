@@ -1,5 +1,22 @@
-[version]v15.0.1[/version]
+[version]v15.1[/version]
 [history]
+v15.1 — 2026-11-29
+- IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
+- Licensing: the dependency graph is now free. Build it from your org, explore it in Dep Graph, and every screen uses it without a license (Picklists, Field Catalog, CustomFields Usage, Object Activity, FeatureGrappe...). Org Discovery and Analytics are free too.
+- Licensing: still with a license: the audit screens, the AI features built on the graph (AI sessions and packages, Connect an LLM), sharing the graph through your org or with linked sandboxes, building it from a source folder, the Apex clones audit and the MCP server. Without a license, their AI buttons are hidden on the free screens.
+- Deploy: the security check after a deployment now also covers new Visualforce pages and custom objects (Read access), warns when an access only goes through permission sets no active user holds, and no longer warns for a permission set the target org does not have yet.
+- Retrieve: the package path no longer overwrites the filter of the metadata tree.
+- Dep Graph: new "Method notes" view to prepare business notes for your Apex methods with an AI session and keep the accurate ones; Ask AI results stay on screen; other screens see a reloaded or rebuilt graph without switching org; exact method-to-method calls and fewer misreadings.
+- CustomFields Usage: field detail in a resizable side panel, picklist value status as badges, summary banner, collapsible Mass analysis and Org sync, object library that can be hidden, tighter columns.
+- Field Catalog: Generate with no analysed object tells you what to do instead of writing an empty catalog.
+- DataSeeding: traversal tree with a Focus view, remove an object from the configuration, ignore a query of the traversal, parent/children pills.
+- Logs: Cascade, click a unit to filter on what leads to it and what it launches.
+- Automation Radar: new "Last word" column and filter (which automation writes a field last), and more accurate writers (Apex reached from a trigger, flows by activation date, screen flows as one writer, Task and Event split, field updates fired by nothing ignored).
+- User Access Score: new ABOVE PEERS, PRIV and JOB flags, the Marginal column explained in a page, session permission sets shown apart and outside the score, Standard ones never proposed for removal, Salesforce robot profiles marked unreadable.
+- Access & Provenance: "Start here" panel, cards ranked by their most serious signal, adjustable signal weights, sensitive rights on each flagged account, new signals (inactive account still called by a tool, logged in outside SSO, MFA facts), review window as a timeline, fewer false Failed logins.
+- Permission Blast, License Right-Sizing, Permission set overlap, User Access Comparison: Standard permission sets never targeted, session permission sets never counted as permanently held, owners of scheduled Apex no longer dormant.
+- General: every tooltip uses the readable white card; second-org lists keep your choice when the org list reloads; faster metadata loading; an unknown previous version no longer replays every past migration on update.
+
 v15.0.1 — 2026-11-22
 - Help: the title of the help page of the "Compare Orgs: Profiles & PermSets" screen now matches the menu.
 
@@ -578,5 +595,5 @@ General
 - New OAuth 2.0 authentication flow available alongside the classic SOAP login.
 [/history]
 [update]dist/Calumet.jar[/update]
-[exe]dist/Calumet-15.0.1.exe[/exe]
+[exe]dist/Calumet-15.1.exe[/exe]
 [updaterVersion]4.2[/updaterVersion]

@@ -1,5 +1,76 @@
 # Calumet — Changelog
 
+## v15.1 — 2026-11-29
+
+### New screens
+
+No new screens in this release.
+
+### Improvements
+
+- IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
+
+**Licensing**
+- The dependency graph is now free: build it from your org and explore it in Dep Graph without a license.
+- Every screen now uses the graph without a license: who uses a field, what is dead, what a change would touch (Picklists, Field Catalog, CustomFields Usage, Object Activity, FeatureGrappe...).
+- Org Discovery and Analytics are now free.
+- Still with a license: the audit screens, the AI features built on the graph (AI sessions and packages, Connect an LLM), sharing the graph through your org or with linked sandboxes, building it from a source folder, the Apex clones audit and the MCP server. Without a license, their AI buttons are hidden on the free screens.
+
+**Deploy**
+- After a deployment, the security check now also covers new Visualforce pages and custom objects (Read access), and warns when an access only goes through permission sets that no active user holds.
+- No more warning for a permission set that the target org does not have yet (there is nothing to compare).
+
+**Retrieve**
+- The package path no longer overwrites the filter of the metadata tree.
+
+**Dep Graph**
+- New "Method notes" view: prepare business notes for your Apex methods with an AI session, read them and keep the accurate ones.
+- The result of Ask AI and of the notes import stays on screen.
+- The other screens now see a graph reloaded or rebuilt in Dep Graph without switching org.
+- More accurate graph: exact method-to-method calls, a comment or a string no longer decides the type of a variable, and a forgotten testMethod no longer turns a production class into a test class.
+
+**CustomFields Usage**
+- Field detail in a resizable side panel, picklist value status shown as badges, and a summary banner.
+- Mass analysis and Org sync sections can be collapsed; the object library can be hidden and shown again.
+- Tighter columns (the Reports column was removed); clicking an object of the list reloads it.
+
+**Field Catalog**
+- Generate with no analysed object now tells you what to do instead of writing an empty catalog.
+
+**DataSeeding**
+- New traversal tree with a Focus view; remove an object from the configuration, ignore a query of the traversal, parent/children pills.
+
+**Logs**
+- Cascade: click a unit to filter on what leads to it and what it launches.
+
+**Automation Radar**
+- New "Last word" column and filter: which automation writes a field last.
+- More accurate writers: an Apex writer counts only when the writing method is reached from a trigger, flows without a trigger order run by activation date, screen flows count as one writer (the user), Activity fields are split into Task and Event, and a field update fired by nothing is no longer a writer.
+
+**User Access Score**
+- New flags: ABOVE PEERS (with its filter and a page explaining each badge), PRIV (critical permission held by a non-admin) and JOB (an account that owns scheduled Apex is no longer marked dormant).
+- The Marginal column is explained in a page, hovers fit in one sentence, and custom permissions weigh as custom permissions.
+- Session permission sets are shown apart and outside the score, Standard ones are never proposed for removal; UnAssign stays possible by hand on a Session row.
+- The profile of a Salesforce robot account is marked unreadable, never read as "no rights"; an old score cache says so instead of showing an empty table.
+
+**Access & Provenance**
+- The Overview opens on a "Start here" panel: one count per signal, one click to the filtered accounts.
+- Cards are ranked by their most serious signal, signal weights can be set in Calumet, and each flagged account shows its sensitive rights.
+- New signals: inactive account still called by a tool, logged in outside SSO, MFA facts; new filter "Signal + sensitive rights".
+- The review window is shown as a timeline of the collected days; SSO gateway incidents no longer raise Failed logins, and logins/day only counts successful logins.
+
+**Permission Blast, License Right-Sizing, Permission set overlap, User Access Comparison**
+- Standard permission sets are never targeted and are named as provided by Salesforce; session permission sets are never counted as permanently held.
+- An account that owns scheduled Apex is no longer counted as dormant.
+
+**General**
+- Every tooltip now uses the readable white card.
+- The second-org lists keep your choice when the org list reloads, and open screens reload the org list when it changes.
+- Faster metadata loading: record types and field descriptions are read in one query instead of one per object.
+- Update: an unknown previous version no longer replays every past migration.
+
+---
+
 ## v15.0.1 — 2026-11-22
 
 ### New screens
