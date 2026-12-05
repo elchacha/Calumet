@@ -1,5 +1,20 @@
-[version]v15.1[/version]
+[version]v15.2[/version]
 [history]
+v15.2 — 2026-12-05
+- IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
+- Unused Queues: now free. Workflow rules, approval processes and buttons count as users of a queue, and your decisions on a queue (Keep, Ignore, Mark deleted, Undo) are kept, logged and grouped under Decided.
+- Logs: new SOQL budget tab (the Salesforce counter, the @testSetup queries still counted until Test.startTest, managed package and Custom Metadata queries shown apart); Execution chain shows the real object of each DML, repeated queries and a new Ask AI tab; units of the Cascade tab can be dragged, one click puts them back.
+- Org Discovery: the Details of an object cycle are split into tabs, with a new Verification counts section and an AI session that proposes the counts to check.
+- Dep Graph: a Visualforce email template now leads to its components, and the code that sends it to the template; the graph warning sits next to the badges.
+- Analytics: reports kept in personal folders are now read everywhere (inventory, daily snapshot, user activity); a private report is never proposed for archiving.
+- Picklists: a sandbox now reads the report filters of its linked production org, and names it.
+- Value Sets & Record Types: new Cited (absent) column, values still cited by a flow, rule or Apex but missing from the value set.
+- Description Debt: the Sensitive data view shows the short name of a family, the token next to it.
+- Org report: each dimension says what it was measured on before its findings, and a Business Map section lists the zones confirmed by a person.
+- Org configuration: each OAuth app of the vault names the org it was created in, the list only offers the apps valid for the org, and a new "Write ECA files to a folder" button writes a deployable External Client App with ready-to-copy sf commands.
+- SOQL: numeric result columns sort as numbers and are centred.
+- General: Ctrl+V works again in code editors; the log window reopens after a screen change; fewer errors and warnings at startup.
+
 v15.1 — 2026-11-29
 - IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
 - Licensing: the dependency graph is now free. Build it from your org, explore it in Dep Graph, and every screen uses it without a license (Picklists, Field Catalog, CustomFields Usage, Object Activity, FeatureGrappe...). Org Discovery and Analytics are free too.
@@ -595,5 +610,5 @@ General
 - New OAuth 2.0 authentication flow available alongside the classic SOAP login.
 [/history]
 [update]dist/Calumet.jar[/update]
-[exe]dist/Calumet-15.1.exe[/exe]
+[exe]dist/Calumet-15.2.exe[/exe]
 [updaterVersion]4.2[/updaterVersion]

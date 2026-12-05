@@ -1,5 +1,62 @@
 # Calumet — Changelog
 
+## v15.2 — 2026-12-05
+
+### New screens
+
+No new screens in this release.
+
+### Improvements
+
+- IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
+
+**Unused Queues**
+- The screen is now free.
+- Workflow rules, approval processes and buttons now count as users of a queue.
+- Your decisions on a queue (Keep, Ignore, Mark deleted, Undo) are kept, logged, and the queue moves to the Decided group.
+
+**Logs**
+- New SOQL budget tab: the Salesforce counter, the @testSetup queries that stay counted until Test.startTest, managed package and Custom Metadata queries shown apart.
+- Execution chain shows the real object of each DML, the repeated queries, and a new Ask AI tab.
+- Units of the Cascade tab can be dragged around; one click puts them back.
+
+**Org Discovery**
+- The Details of an object cycle are split into tabs, with a new Verification counts section and an AI session that proposes the counts to check.
+
+**Dep Graph**
+- A Visualforce email template now leads to its components, and the code that sends it to the template.
+- The graph warning sits next to the badges.
+
+**Analytics**
+- Reports kept in personal folders are now read everywhere (inventory, daily snapshot, user activity); a private report is never proposed for archiving.
+
+**Picklists**
+- A sandbox now reads the report filters of its linked production org, and names it.
+
+**Value Sets & Record Types**
+- New Cited (absent) column: values still cited by a flow, rule or Apex but missing from the value set.
+
+**Description Debt**
+- The Sensitive data view shows the short name of a family, with its token next to it.
+
+**Org report**
+- Each dimension says what it was measured on before its findings.
+- New Business Map section, listing only the zones confirmed by a person.
+
+**Org configuration**
+- Each OAuth app of the vault names the org it was created in; the list only offers the apps valid for the org.
+- New "Write ECA files to a folder" button: writes a deployable External Client App, with ready-to-copy sf commands.
+
+**SOQL**
+- Numeric result columns sort as numbers and are centred.
+
+**General**
+- Ctrl+V works again in code editors.
+- The log window reopens after a screen change.
+- Fewer errors and warnings at startup.
+
+---
+
 ## v15.1 — 2026-11-29
 
 ### New screens
