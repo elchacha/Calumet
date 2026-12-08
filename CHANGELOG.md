@@ -1,5 +1,47 @@
 # Calumet — Changelog
 
+## v15.3 — 2026-12-08
+
+### New screens
+
+No new screens in this release.
+
+### Improvements
+
+- IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
+
+**Org selector**
+- The org list is never empty any more: when no checked group gives a loaded org, all your orgs are shown, and a checked group that no longer exists no longer empties the list.
+
+**SOQL**
+- The table now shows the whole result (no more Max display cap), and sorting and filtering apply to every row.
+- Large results display about three times faster, and use half the memory while loading.
+- Before running a query, Calumet checks that the result fits in memory and offers to run it with a LIMIT, run it anyway or cancel; an out-of-memory error now shows a clear message.
+
+**Automation Radar**
+- Conflicts now also show Apex code that writes a field outside any trigger (batch, controller, REST, invocable) facing a flow or workflow field update, with a "Code outside triggers" filter and a "+N code writers" marker on existing conflicts.
+- The Conflicts page uses the full window width, and its "What to do with it" guide is organised in tabs.
+
+**Dep Graph**
+- Connect an LLM gains an Always-on tab: write CALUMET-AI.md, the page that tells any AI assistant where your graphs and sources are, and add a pointer to it in CLAUDE.md, AGENTS.md or GEMINI.md, at the root, in a project or globally, after a consent screen showing exactly what will be written.
+- Pointers can be removed even without a licence.
+- The graph now describes what runs when a record is saved: trigger events, flow entry conditions and decisions, validation rules, and the conditions above each write.
+- The empty Method notes screen now explains what a method note is and the three steps to get one.
+
+**Unused Queues**
+- The Named by column shows a number; the detail explains in plain words how each item uses the queue.
+
+**Audit**
+- New Type filter; the category counters follow it.
+
+**Fields Not Used**
+- Changing org clears the previous org's results, and the "no dependency graph" banner only appears after a search.
+
+### General
+- A failed Tooling connection now records its real cause in the log instead of an internal error.
+
+---
+
 ## v15.2 — 2026-12-05
 
 ### New screens

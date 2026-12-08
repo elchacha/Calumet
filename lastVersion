@@ -1,5 +1,17 @@
-[version]v15.2[/version]
+[version]v15.3[/version]
 [history]
+v15.3 — 2026-12-08
+- IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
+- Org selector: the org list is never empty any more; when no checked group gives a loaded org, all your orgs are shown.
+- SOQL: the table shows the whole result (no more Max display cap), displays large results about three times faster with half the memory, and checks before running that the result fits in memory (run with a LIMIT, run anyway or cancel).
+- Automation Radar: Conflicts also show Apex code writing a field outside any trigger facing a flow or workflow field update (new "Code outside triggers" filter, "+N code writers" marker); the Conflicts page uses the full width and its guide is organised in tabs.
+- Dep Graph: Connect an LLM gains an Always-on tab to write CALUMET-AI.md (where your graphs and sources are) and point CLAUDE.md, AGENTS.md or GEMINI.md to it, after a consent screen; pointers can be removed without a licence.
+- Dep Graph: the graph now describes what runs when a record is saved (trigger events, flow entry conditions and decisions, validation rules, conditions above each write); the empty Method notes screen explains the three steps.
+- Unused Queues: the Named by column shows a number, and the detail explains in plain words how each item uses the queue.
+- Audit: new Type filter; the category counters follow it.
+- Fields Not Used: changing org clears the previous results; the "no dependency graph" banner only appears after a search.
+- General: a failed Tooling connection now records its real cause in the log.
+
 v15.2 — 2026-12-05
 - IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
 - Unused Queues: now free. Workflow rules, approval processes and buttons count as users of a queue, and your decisions on a queue (Keep, Ignore, Mark deleted, Undo) are kept, logged and grouped under Decided.
@@ -610,5 +622,5 @@ General
 - New OAuth 2.0 authentication flow available alongside the classic SOAP login.
 [/history]
 [update]dist/Calumet.jar[/update]
-[exe]dist/Calumet-15.2.exe[/exe]
+[exe]dist/Calumet-15.3.exe[/exe]
 [updaterVersion]4.2[/updaterVersion]
