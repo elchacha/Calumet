@@ -1,5 +1,45 @@
 # Calumet — Changelog
 
+## v15.4 — 2026-12-21
+
+### New screens
+
+No new screens in this release.
+
+### Improvements
+
+- IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
+
+**Automation Radar**
+- Each conflict can now be fixed, postponed to a date or accepted; the decision is kept in a journal with its proof, and a conflict that changes is shown again.
+
+**Description Debt**
+- Redesigned Families (three tabs, an "all" box, a bar that stays in view), Domains (cards first) and Sensitive (same layout).
+- A single selector row sits above the actions; texts and empty states are clearer.
+
+**Fields Not Used / CustomFields Usage**
+- A field is no longer called safe to delete when the graph is incomplete (a missing file or an interrupted build); the full warning is shown in a tooltip.
+
+**Dep Graph**
+- More accurate graph: Apex comments and strings, labels read from object files, static resources no longer attached to an object.
+- The end-of-recompute message also counts the methods that have no business card yet.
+
+**Apex clones**
+- Retouched copies of a class are now grouped by families, with a matching counter.
+
+**Control**
+- A change in the order of picklist values is shown as "order only".
+- On layouts, a field becoming required or read-only is reported, and only the field that really moved is flagged.
+- FlexiPage components with regenerated identifiers, flow positions and whitespace in code no longer show false differences; the check no longer fails on some valid files.
+
+**History**
+- Delete history really deletes the entry, and shows the Salesforce error if any.
+
+**Search**
+- Inactive validation rules are found too (marked inactive), including their formula; the progress bar no longer hides the search button.
+
+---
+
 ## v15.3 — 2026-12-08
 
 ### New screens

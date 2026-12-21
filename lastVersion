@@ -1,5 +1,16 @@
-[version]v15.3[/version]
+[version]v15.4[/version]
 [history]
+v15.4 — 2026-12-21
+- IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
+- Automation Radar: each conflict can now be fixed, postponed to a date or accepted, and the decision is kept in a journal next to the proof.
+- Description Debt: redesigned screens (Families in three tabs with an "all" box, Domains as cards first, Sensitive in the same layout), one selector row above the actions, clearer texts and empty states.
+- Fields Not Used / CustomFields Usage: a field is no longer called safe to delete when the graph is incomplete (missing file or interrupted build); the full warning shows in a tooltip.
+- Dep Graph: more accurate graph (Apex comments and strings, labels read from object files, static resources); the end-of-recompute message also counts methods that have no business card yet.
+- Apex clones: retouched copies of a class are now grouped by families.
+- Control: picklist value order changes show as "order only"; a layout field becoming required or read-only is reported; only the field that really moved is flagged; FlexiPage components, flow positions and code whitespace no longer show false differences.
+- History: Delete history really deletes the entry and shows the Salesforce error if any.
+- Search: inactive validation rules are found too (marked inactive), including their formula; the progress bar no longer hides the search button.
+
 v15.3 — 2026-12-08
 - IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
 - Org selector: the org list is never empty any more; when no checked group gives a loaded org, all your orgs are shown.
@@ -622,5 +633,5 @@ General
 - New OAuth 2.0 authentication flow available alongside the classic SOAP login.
 [/history]
 [update]dist/Calumet.jar[/update]
-[exe]dist/Calumet-15.3.exe[/exe]
+[exe]dist/Calumet-15.4.exe[/exe]
 [updaterVersion]4.2[/updaterVersion]
