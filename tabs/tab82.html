@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dep Graph — Calumet</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+/* ── additions for the audit-suite tours ── */
+.m-tabbar .m-tab{font-size:10px;padding:5px 9px}
+.vtabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 8px}
+.vt{padding:3px 11px;border:1px solid #b9c7d3;border-radius:4px;background:#fff;font-size:10.5px;color:#4a5d6e;font-family:Georgia,serif}
+.vt.act{background:#2c6aa8;color:#fff;border-color:#2c6aa8}
+.vt.sub{font-family:inherit}
+.lvl{display:inline-flex;border:1px solid #9AABBF;border-radius:4px;overflow:hidden;margin-left:6px}
+.lvl span{padding:3px 12px;font-size:11px;font-weight:700;color:#2C3E50;background:#fff;cursor:pointer}
+.lvl span.act{background:#3e7a8c;color:#fff}
+.note{font-size:10.5px;color:#55687a;padding:5px 2px}
+.kpis{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.kpi{flex:1;min-width:110px;background:#fff;border:1px solid #d4e2ec;border-radius:6px;padding:9px 12px}
+.kpi b{display:block;font-size:22px;line-height:1.1;color:#1a2a35}
+.kpi b.o{color:#c0561a}.kpi b.p{color:#7d3cd1}.kpi b.r{color:#c0392b}.kpi b.g{color:#27ae60}
+.kpi span{font-size:10px;color:#6b7c8c}
+.info{border-left:3px solid #2c6aa8;background:#eaf2fa;padding:7px 10px;font-size:10.5px;color:#2c3e50;margin:6px 0;line-height:1.45}
+.card{background:#fff;border:1px solid #d4e2ec;border-radius:6px;padding:8px 10px;margin-top:8px}
+.card h4{font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:#4a5d6e;margin-bottom:6px}
+.split{display:flex;gap:10px;align-items:stretch}
+.lcol{width:300px;flex-shrink:0;background:#fff;border:1px solid #d4e2ec;border-radius:6px;padding:8px}
+.rcol{flex:1;min-width:0;background:#fff;border:1px solid #d4e2ec;border-radius:6px;padding:9px 11px}
+.nrow{display:flex;align-items:center;gap:7px;padding:4px 2px;border-top:1px solid #eef2f5;font-size:11px}
+.nrow.sel{background:#eaf2fa}
+.nrow .cnt{margin-left:auto;color:#8393a3;font-size:10px}
+.nt{display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-weight:700;font-size:9.5px;white-space:nowrap}
+.nt.field{background:#3e8e96}.nt.class{background:#25477b}.nt.flow{background:#2e7d4f}.nt.rt{background:#9b4fa0}
+.nt.layout{background:#b9651b}.nt.flexi{background:#7b4a1e}.nt.wl{background:#d9822b}.nt.vr{background:#4f9a66}
+.nt.trig{background:#1f3b63}.nt.lwc{background:#2f7fd0}.nt.obj{background:#6b7c8c}.nt.apex{background:#25477b}
+.nt.fup{background:#4aa56d}.nt.vf{background:#3f7fc4}.nt.static{background:#2d5a9c}.nt.aura{background:#5b4fa0}
+.ch{display:inline-block;padding:0 7px;border:1px solid #c5d6e3;border-radius:10px;font-size:10px;color:#4a5d6e;margin-right:3px}
+.ch.rd{border-color:#27ae60;color:#1e8449}.ch.wr{border-color:#d9534f;color:#c0392b}.ch.o{border-color:#e67e22;color:#c0561a}
+.hsec{font-size:9.5px;font-weight:800;letter-spacing:.5px;color:#6b7c8c;margin:8px 0 4px}
+.grp{display:flex;align-items:center;gap:8px;padding:6px 4px;border-top:1px solid #e6eef4;font-size:11px}
+.grp .n{display:inline-block;min-width:24px;text-align:center;border-radius:3px;color:#fff;font-weight:700;font-size:10px;padding:1px 5px}
+.grp .tri{color:#55687a;font-size:9px}
+.names{display:flex;flex-wrap:wrap;gap:4px 18px;padding:2px 4px 8px 26px;font-size:10.5px}
+.names i{font-style:normal;color:#8393a3;font-size:9.5px;margin-left:4px}
+.red{display:inline-block;min-width:22px;text-align:center;background:#d8352a;color:#fff;font-weight:700;border-radius:4px;font-size:10px;padding:1px 6px}
+.sq{display:inline-block;width:9px;height:9px;border-radius:2px;background:#25477b}
+.tag-ref{display:inline-block;background:#e67e22;color:#fff;font-size:9px;font-weight:700;padding:0 6px;border-radius:8px}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+
+.view{display:none}.view.on{display:block}
+.vt{cursor:pointer}
+.mockup .m-body{min-height:0}
+
+/* toolbar menus */
+.menu-wrap{position:relative;display:inline-block}
+.menu-pop{display:none;position:absolute;top:100%;left:0;z-index:20;margin-top:3px;min-width:270px;background:#fff;border:1px solid #9AABBF;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:4px 0;font-size:11px;color:#1a2a35}
+.menu-pop.open{display:block}
+.menu-pop div{padding:4px 14px;white-space:nowrap}
+.menu-pop div.dis{color:#9aa7b3}
+.menu-pop hr{border:0;border-top:1px solid #dfe7ee;margin:4px 0}
+.lic{font-size:9.5px;color:#7d3cd1;font-weight:700;margin-left:4px}
+.banner{display:flex;gap:10px;align-items:center;background:#fef3c7;border-bottom:1px solid #f59e0b;padding:6px 12px;font-size:11px;color:#92400e;font-weight:700}
+
+/* method notes view */
+.pill{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-weight:700;font-size:9.5px;white-space:nowrap}
+.p-blu{background:#2c6aa8}.p-grn{background:#1e8449}.p-amb{background:#b9651b}.p-dim{background:#6b7c8c}.p-tea{background:#2f7c80}
+.mn-class{background:#fff;border:1px solid #d4e2ec;border-radius:6px;padding:6px 10px;margin-bottom:6px;font-size:11px}
+.mn-head{display:flex;gap:10px;align-items:center}
+.mn-card{border-top:1px solid #eef2f5;padding:7px 4px;font-size:10.5px;line-height:1.45}
+.mn-card .top{display:flex;gap:8px;align-items:center}
+.mn-card .facts{color:#6b7c8c;font-size:10px}
+.mn-card code{font-family:Consolas,monospace;font-size:10px}
+</style>
+</head>
+<body class="tab-page">
+
+<div class="sum">
+  <div class="sum-title">
+    <h2>Dep Graph</h2>
+    <span class="sum-badge">Tab 82</span>
+  </div>
+  <p class="sum-desc">
+    Dependency graph of the org: who uses what, dead metadata, clusters and impact analysis, built from a metadata retrieve.
+    It is built once from the org, then read offline by this tab and by every other audit tab.
+    <button class="cal-btn btn-d" style="margin-left:10px" onclick="document.getElementById('modal-kf').style.display='flex'">&#9733; Key features</button>
+    <a class="cal-btn btn-d" style="margin-left:6px;text-decoration:none" href="tab82-tour.html">&#9654; Interactive tour</a>
+    <a class="cal-btn btn-d" style="margin-left:6px;text-decoration:none" href="tab82-explorer.html">Explore a real org</a>
+  </p>
+</div>
+
+<div class="mockup-wrap">
+  <div class="mockup">
+
+    <!-- Toolbar -->
+    <div class="hbox" style="gap:8px;align-items:center;padding:6px 12px;background:#dce9f0;border-bottom:1px solid #9AABBF">
+      <button class="cal-btn btn-b" data-tip="Connects to Salesforce - several minutes. Retrieves the org metadata (data model + code/UI), rebuilds the graph and loads it. On a sandbox that mirrors a linked prod, this also BREAKS that link: the sandbox switches to its own freshly built graph.">Recompute from org</button>
+      <span class="vsep"></span>
+      <span class="menu-wrap">
+        <button class="cal-btn btn-g" onclick="menu('m-org')">Org sharing &#9662;</button>
+        <div class="menu-pop" id="m-org">
+          <div>Publish graph to org <span class="lic">(licensed)</span></div>
+          <div>Load graph from org <span class="lic">(licensed)</span></div>
+          <div>Delete graph from org</div>
+          <hr>
+          <div>Share all artifacts (graph + audits + decisions) <span class="lic">(licensed)</span></div>
+        </div>
+      </span>
+      <span class="vsep"></span>
+      <span class="menu-wrap">
+        <button class="cal-btn btn-o" onclick="menu('m-tools')">Tools &#9662;</button>
+        <div class="menu-pop" id="m-tools">
+          <div>Open in browser</div>
+          <div>Connect an LLM <span class="lic">(licensed)</span></div>
+          <div>Save a snapshot...</div>
+          <div>Open folder &#9656;</div>
+        </div>
+      </span>
+      <span class="menu-wrap">
+        <button class="cal-btn btn-o" onclick="menu('m-notes')" data-tip="Business notes on the Apex methods, written by an AI session. The code goes to the AI; the notes come back as proposals only.">Method notes (AI) &#9662;</button><span class="lic">(licensed)</span>
+        <div class="menu-pop" id="m-notes">
+          <div>Ask AI to write method notes...</div>
+          <div>Load the AI answer...</div>
+          <div>Browse and keep the notes</div>
+        </div>
+      </span>
+      <span class="vsep"></span>
+      <span class="note" style="padding:0">Graph built 2026-12-11 14:32 &middot; 18,402 nodes &middot; 61,950 edges</span>
+    </div>
+
+    <!-- Level switcher + context line -->
+    <div class="hbox" style="gap:8px;align-items:center;padding:6px 12px;background:#eef4f8;border-bottom:1px solid #d4e2ec">
+      <span class="cal-lbl">Level:</span>
+      <span class="lvl" id="lvl">
+        <span class="act" data-l="fields" data-tip="Local, instant. Field-level usage: formulas, validation rules, layouts, SOQL, flows... (custom AND standard fields)">Fields</span><span data-l="component" data-tip="Local, instant. Dependencies between components (classes/flows/pages -> objects) + data model (MCD)">Component + MCD</span><span data-l="notes" data-tip="Local, instant. What each Apex method is for, written by the AI: read the notes and keep the ones that are right.">Method notes <span class="lic" style="color:inherit">(licensed)</span></span>
+      </span>
+      <span class="note" style="padding:0 0 0 12px">Production org - the graph&#39;s source of truth. Linked sandboxes display it live.</span>
+    </div>
+
+    <!-- Freshness banner -->
+    <div class="banner">
+      <span>A newer graph is available on this org (2026-12-12 by j.lee@example.com, 18,455 nodes, 62,104 edges). Click &quot;Load from org&quot;.</span>
+      <button class="cal-btn btn-b">Load from org</button><span class="lic">(licensed)</span>
+    </div>
+
+    <div class="m-body" style="padding:10px 12px">
+
+      <!-- ═════ Graph viewer (Fields / Component + MCD) ═════ -->
+      <div id="graph-pane">
+      <div class="vtabs" id="views">
+        <b style="font-size:13px;margin-right:6px">Dep Graph</b>
+        <span class="vt" data-v="overview">Overview</span>
+        <span class="vt act" data-v="explorer">Explorer</span>
+        <span class="vt" data-v="dead">Dead metadata</span>
+        <span class="vt" data-v="clusters">Clusters</span>
+        <span class="vt" data-v="mcd">MCD risk</span>
+        <span class="vt" data-v="tests">Orphan tests</span>
+        <span class="vt" data-v="lo">Legacy lightningOut</span>
+        <span class="vt" data-v="gaps">Extractor gaps</span>
+        <span style="margin-left:auto;font-size:10.5px" class="cal-chk"><input type="checkbox" checked disabled> hide test classes &nbsp; <input type="checkbox" disabled> Hide inactive components</span>
+      </div>
+      <div class="note">Dead metadata, MCD risk and Orphan tests belong to the <b>Component + MCD</b> level; the Fields level offers Overview, Explorer, Clusters and Extractor gaps. A view with nothing to show (no cluster, no Lightning Out bridge, no extractor gap) is hidden.</div>
+
+      <!-- ═════ Overview ═════ -->
+      <div class="view" id="v-overview">
+        <div class="kpis">
+          <div class="kpi"><b>18,402</b><span>nodes</span></div>
+          <div class="kpi"><b>61,950</b><span>edges</span></div>
+          <div class="kpi"><b>27</b><span>component types</span></div>
+          <div class="kpi"><b class="o">14</b><span>dormant relationships</span></div>
+        </div>
+        <div class="split">
+          <div class="rcol"><div class="hsec">TOP CRITICALITY (FAN-IN = NUMBER OF DEPENDENTS)</div>
+            <div class="nrow"><span class="nt field">field</span><span>Invoice__c.Status__c</span><span class="cnt">142</span></div>
+            <div class="nrow"><span class="nt field">field</span><span>Account.Name</span><span class="cnt">118</span></div>
+            <div class="nrow"><span class="nt field">field</span><span>Invoice__c.Amount__c</span><span class="cnt">96</span></div>
+            <div class="nrow"><span class="nt class">class</span><span>InvoiceService</span><span class="cnt">54</span></div>
+          </div>
+          <div class="rcol"><div class="hsec">BREAKDOWN BY TYPE</div>
+            <div class="chip-row"><span class="nt field">field</span> <b>14,980</b> <span class="nt class">class</span> <b>1,204</b> <span class="nt vr">validationRule</span> <b>611</b> <span class="nt layout">layout</span> <b>402</b> <span class="nt rt">ReportType</span> <b>360</b> <span class="nt flow">flow</span> <b>318</b> <span class="nt lwc">lwc</span> <b>246</b> <span class="nt flexi">flexipage</span> <b>187</b> <span class="nt trig">trigger</span> <b>94</b></div>
+          </div>
+        </div>
+        <div class="split" style="margin-top:8px">
+          <div class="rcol"><div class="hsec">TOP DEPENDENCIES (FAN-OUT = WHAT IT DEPENDS ON)</div>
+            <div class="nrow"><span class="nt class">class</span><span>BillingBatch</span><span class="cnt">71</span></div>
+            <div class="nrow"><span class="nt flow">flow</span><span>Invoice_After_Save</span><span class="cnt">48</span></div>
+            <div class="nrow"><span class="nt flexi">flexipage</span><span>Account_Record_Page</span><span class="cnt">39</span></div>
+          </div>
+          <div class="rcol"><div class="hsec">MODEL HEALTH (RECONCILIATION)</div>
+            <div style="font-size:10.5px;color:#55687a">14 relationships between objects are declared but no component uses them.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═════ Explorer ═════ -->
+      <div class="view on" id="v-explorer">
+        <div class="split">
+          <div class="lcol">
+            <input class="cal-tf" placeholder="Search a node..." style="width:100%" readonly>
+            <div class="chip-row" style="margin-top:7px"><span class="nt field">field</span><span class="nt class">class</span><span class="nt flow">flow</span><span class="nt rt">ReportType</span><span class="nt layout">layout</span><span class="nt flexi">flexipage</span><span class="nt lwc">lwc</span><span class="nt trig">trigger</span><span class="nt vr">validationRule</span><span class="nt wl">WebLink</span></div>
+            <div style="font-size:10px;color:#6b7c8c;margin:6px 0 3px">Link confidence</div>
+            <div class="chip-row"><span class="ch">&#9679; deterministic &#9733;&#9733;&#9733;&#9733;</span><span class="ch">&#9679; tooling &#9733;&#9733;&#9733;&#9733;</span><span class="ch">&#9679; inferred &#9733;&#9733;&#9733;</span><span class="ch">&#9679; dynamic &#9733;&#9733;</span></div>
+            <div class="nrow sel"><span class="nt field">field</span><span>Invoice__c.Status__c</span><span class="cnt">142 / 0</span></div>
+            <div class="nrow"><span class="nt field">field</span><span>Account.Name</span><span class="cnt">118 / 0</span></div>
+            <div class="nrow"><span class="nt field">field</span><span>Invoice__c.Amount__c</span><span class="cnt">96 / 0</span></div>
+            <div class="nrow"><span class="nt field">field</span><span>Account.Id</span><span class="cnt">90 / 0</span></div>
+            <div class="nrow"><span class="nt field">field</span><span>Opportunity.StageName</span><span class="cnt">88 / 0</span></div>
+          </div>
+          <div class="rcol">
+            <div style="display:flex;align-items:center;gap:8px"><span class="nt field">field</span><b style="font-size:13px">Invoice__c.Status__c</b>
+              <span style="margin-left:auto"><button class="cal-btn btn-o" data-tip="What is hit, directly or not, if this node changes">Transitive impact</button> <button class="cal-btn btn-g" data-tip="Prepare a package holding the node and what depends on it">Extract package</button></span></div>
+            <div style="font-size:10.5px;color:#55687a;margin:3px 0 6px">used by <b>142</b> components &middot; uses <b>0</b> &middot; created 2022-03-14 by A. Martin &middot; modified 2026-08-02 by J. Lee &middot; <span class="lnk">Open in Salesforce &#8599;</span></div>
+            <div class="hsec">TYPES</div>
+            <div class="chip-row"><span class="nt class">class</span> <b>61</b> <span class="nt flow">flow</span> <b>34</b> <span class="nt rt">ReportType</span> <b>18</b> <span class="nt layout">layout</span> <b>12</b> <span class="nt flexi">flexipage</span> <b>6</b> <span class="nt vr">validationRule</span> <b>5</b> <span class="nt wl">WebLink</span> <b>4</b> <span class="nt trig">trigger</span> <b>2</b></div>
+            <div class="hsec">HOW USED</div>
+            <div class="chip-row"><span class="ch o">criteria <b>9</b></span><span class="ch">displays <b>18</b></span><span class="ch">exposes <b>18</b></span><span class="ch rd">reads <b>71</b> <span style="color:#8393a3">in 48</span></span><span class="ch">formula_depends_on <b>6</b></span><span class="ch o">validates <b>5</b></span><span class="ch wr">writes <b>15</b></span><input class="cal-tf" placeholder="Filter names..." style="width:170px;margin-left:8px" readonly></div>
+            <div class="hsec">USED BY &mdash; 142</div>
+            <div class="grp"><span class="tri">&#9660;</span><span class="n" style="background:#25477b">61</span><span class="nt class">class</span></div>
+            <div class="names"><span>&bull; InvoiceService <span class="ch rd">reads</span><i>&lt;/&gt;</i></span><span>&bull; InvoiceService_Test <span class="ch wr">writes</span><i>&lt;/&gt;</i></span><span>&bull; BillingBatch <span class="ch wr">writes</span><i>&lt;/&gt;</i></span><span>&bull; DunningScheduler <span class="ch rd">reads</span><i>&lt;/&gt;</i></span><span>&bull; RenewalHandler <span class="ch rd">reads</span><i>&lt;/&gt;</i></span></div>
+            <div class="grp"><span class="tri">&#9654;</span><span class="n" style="background:#2e7d4f">34</span><span class="nt flow">flow</span></div>
+            <div class="grp"><span class="tri">&#9654;</span><span class="n" style="background:#9b4fa0">18</span><span class="nt rt">ReportType</span></div>
+            <div class="hsec">USES &mdash; 0</div><div style="font-size:10.5px;color:#8393a3;font-style:italic">none</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═════ Dead metadata ═════ -->
+      <div class="view" id="v-dead">
+        <div class="kpis">
+          <div class="kpi"><b class="o">42</b><span>dead metadata (direct + cascade)</span></div>
+          <div class="kpi"><b class="o">6</b><span>dead by cascade (used only by dead metadata)</span></div>
+          <div class="kpi"><b>5</b><span>clusters</span></div>
+          <div class="kpi"><b>1,610</b><span>alive (1,760 declared)</span></div>
+          <div class="kpi"><b class="o">1</b><span>false dead (native references missed by the graph)</span></div>
+          <div class="kpi"><b class="p">9</b><span>alive only through tests</span></div>
+          <div class="kpi"><b>31</b><span>not observable (managed package)</span></div>
+        </div>
+        <div class="info">This screen covers the <b>whole org</b>, custom fields included. A node is <b>dead</b> if it is not reachable from any entry point (trigger, flow, tab, app, object&hellip;) through usage edges &mdash; directly an orphan, or by <b>cascade</b>. <b>Dynamic</b> references (<code>Type.forName</code>, dynamic SOQL, call by name) can create <b>false positives</b>: check before any deletion. <b>Managed packages</b>: their components are counted as <b>not observable</b> rather than dead. Rows marked <span class="tag-ref">ref &#9888;</span> are declared dead by the graph but <b>referenced</b> according to Salesforce &mdash; <b>do not delete</b>.</div>
+        <div class="card">
+          <div class="hbox" style="gap:8px"><span class="vt sub act">Dead metadata by type 42</span><span class="vt sub">Alive only through tests 9</span></div>
+          <div class="hbox" style="gap:8px;margin:8px 0"><input class="cal-tf" placeholder="Search an orphan..." style="flex:1" readonly><input class="cal-tf" value="Sort: name" style="width:120px" readonly></div>
+          <div class="grp"><span class="tri">&#9660;</span><span class="n" style="background:#25477b">3</span><span class="nt apex">ApexClass</span></div>
+          <div class="names"><span><span class="sq"></span> LegacyQuoteHelper <i>2016-05-10</i> <span class="ch">&lt;/&gt;</span></span><span><span class="sq"></span> OldInvoiceTrigger_H <i>2019-11-02</i> <span class="ch">&lt;/&gt;</span></span><span><span class="sq"></span> GenericTableCtrl <i>2023-01-18</i> <span class="ch">&lt;/&gt;</span> <span class="tag-ref">ref &#9888;</span></span></div>
+          <div class="grp"><span class="tri">&#9654;</span><span class="n" style="background:#2f7fd0">25</span><span class="nt lwc">LWC</span></div>
+          <div class="grp"><span class="tri">&#9654;</span><span class="n" style="background:#3f7fc4">9</span><span class="nt vf">VisualforcePage</span></div>
+          <div class="grp"><span class="tri">&#9654;</span><span class="n" style="background:#7b4a1e">14</span><span class="nt flexi">FlexiPage</span></div>
+          <div class="grp"><span class="tri">&#9654;</span><span class="n" style="background:#2d5a9c">8</span><span class="nt static">StaticResource</span></div>
+        </div>
+      </div>
+
+      <!-- ═════ Clusters ═════ -->
+      <div class="view" id="v-clusters">
+        <div class="kpis"><div class="kpi"><b>5</b><span>clusters (parent + children)</span></div><div class="kpi"><b class="o">13</b><span>dead nodes grouped in clusters</span></div><div class="kpi"><b class="p">2</b><span>test-only clusters</span></div><div class="kpi"><b class="p">4</b><span>nodes alive only through tests, grouped</span></div></div>
+        <div class="info">A <b>cluster</b> groups a dead parent and all of its dead descendants (children, grandchildren, cycles). The number in the red badge = total cluster size. <b>Deleting the parent frees the whole cluster</b>; check <b>dynamic</b> references first. Click a row to open it in the Explorer.</div>
+        <div class="card"><h4>Dead-metadata clusters (deleting the parent frees the whole cluster)</h4>
+          <div class="grp"><span class="tri">&#9660;</span><span class="red">3</span><b>quoteWizard</b></div>
+          <div class="names" style="flex-direction:column;gap:3px"><span><span class="sq" style="background:#2f7fd0"></span> quoteWizard <span class="nt lwc">LWC</span></span><span style="padding-left:14px">&#8627; <span class="sq" style="background:#2f7fd0"></span> multiSelectBox <span class="nt lwc">LWC</span></span><span style="padding-left:28px">&#8627; <span class="sq" style="background:#2f7fd0"></span> multiSelectBoxItem <span class="nt lwc">LWC</span></span></div>
+          <div class="grp"><span class="tri">&#9654;</span><span class="red">2</span>invoiceCard</div>
+          <div class="grp"><span class="tri">&#9654;</span><span class="red">2</span>dashboardTable</div>
+        </div>
+        <div class="card"><h4>Test-only clusters (chains kept alive by a test)</h4><div style="font-size:10.5px;color:#6b7c8c">Chains that exist only because a test class references them.</div></div>
+      </div>
+
+      <!-- ═════ MCD risk ═════ -->
+      <div class="view" id="v-mcd">
+        <div class="kpis"><div class="kpi"><b>72</b><span>objects in the MCD graph</span></div><div class="kpi"><b>186</b><span>object-to-object relationships</span></div><div class="kpi"><b class="o">10</b><span>lookup cycles</span></div><div class="kpi"><b style="font-size:15px">sidecar</b><span>field attributes source (sidecar/describe)</span></div></div>
+        <div class="card">
+          <div class="hbox" style="gap:8px"><span class="vt sub act">Relationship power ranking</span><span class="vt sub">Lookup cycles 10</span></div>
+          <div class="hbox" style="gap:8px;align-items:center;margin:8px 0"><span style="font-size:10.5px">Sort by</span><input class="cal-tf" value="Power score" style="width:140px" readonly></div>
+          <div class="info">Blast radius first: combines descendant volume and coupling strength (master-detail counts more than an optional lookup) &mdash; where a mistake ripples widest.</div>
+          <div class="tbl-wrap"><table class="cal-tbl"><thead><tr><th>OBJECT</th><th class="c">RECORDS</th><th class="c">POWER</th><th class="c">DEPTH</th><th class="c">MD DEPTH</th><th class="c">CASCADE DEL.</th><th class="c">LOCK PRESSURE</th><th>SHARING (INT/EXT)</th></tr></thead><tbody>
+            <tr><td><b>Account</b></td><td class="c">73,090</td><td class="c"><b>805,992</b></td><td class="c">depth 9</td><td class="c"><b>2</b></td><td class="c">541,432</td><td class="c"><b>615,470 (23)</b></td><td><span class="nt obj">Private</span> <span class="nt obj">Private</span></td></tr>
+            <tr><td><b>Invoice__c</b></td><td class="c">24,751</td><td class="c"><b>408,541</b></td><td class="c">depth 9</td><td class="c"><b>2</b></td><td class="c">46,777</td><td class="c"><b>282,988 (8)</b></td><td><span class="nt obj">Private</span> <span class="nt obj">Private</span></td></tr>
+            <tr><td><b>Opportunity</b></td><td class="c">47,227</td><td class="c"><b>351,913</b></td><td class="c">depth 10+</td><td class="c"><b>0</b></td><td class="c">0</td><td class="c"><b>0</b></td><td><span class="nt obj">Private</span> <span class="nt obj">Private</span></td></tr>
+            <tr><td><b>Project_Line__c</b></td><td class="c">707</td><td class="c"><b>341,439</b></td><td class="c">depth 10+</td><td class="c"><b>1</b></td><td class="c">3,132</td><td class="c"><b>3,132 (1)</b></td><td><span class="nt" style="background:#f3d4d1;color:#c0392b">ControlledByParent</span> <span class="nt" style="background:#f3d4d1;color:#c0392b">ControlledByParent</span></td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+
+      <!-- ═════ Orphan tests ═════ -->
+      <div class="view" id="v-tests">
+        <div class="kpis"><div class="kpi"><b class="o">32</b><span>orphan tests (of 156)</span></div><div class="kpi"><b>32</b><span>cover nothing (empty / stub)</span></div><div class="kpi"><b>0</b><span>cover only dead code</span></div></div>
+        <div class="info">A test class is an <b>entry point</b>: nothing references it, so it never shows up in &laquo;Dead metadata&raquo;. It becomes worthless from the other end &mdash; when it <b>covers nothing live</b>. <b>Covers nothing</b> = no edge to any production component (empty or stub test). <b>Covers only dead code</b> = every component it touches is itself dead: delete that cluster and this test goes with it. Coverage seen here is <b>static</b> (what the code references) &mdash; a test driving code dynamically is invisible, so review before deleting.</div>
+        <div class="card"><h4>Orphan test classes</h4><div class="grp"><span class="tri">&#9660;</span><span class="red">32</span>covers nothing</div>
+          <div class="names" style="padding-left:6px"><span><span class="sq"></span> AccountTriggerHandlerTest <span class="ch">&lt;/&gt;</span></span><span><span class="sq"></span> InvoiceBatchTest <span class="ch">&lt;/&gt;</span></span><span><span class="sq"></span> LegacyQuoteTest <span class="ch">&lt;/&gt;</span></span><span><span class="sq"></span> ContactSyncTest <span class="ch">&lt;/&gt;</span></span><span><span class="sq"></span> DunningSchedulerTest <span class="ch">&lt;/&gt;</span></span></div></div>
+      </div>
+
+      <!-- ═════ Legacy lightningOut ═════ -->
+      <div class="view" id="v-lo">
+        <div class="kpis"><div class="kpi"><b>3</b><span>Lightning Out Visualforce pages</span></div><div class="kpi"><b>4</b><span>bridged Aura/LWC components</span></div><div class="kpi"><b class="o">1</b><span>pages with no incoming reference</span></div><div class="kpi"><b>1</b><span>possibly obsolete bridges (component already exposed in Lightning)</span></div></div>
+        <div class="info"><b>Lightning Out</b> embeds an Aura/LWC component in a Visualforce page through an Aura wrapper app: classic tech debt (legacy Visualforce &rarr; Lightning bridge). Each block lists the bridged components (with a green <b>exposed in Lightning</b> badge when the component is also placed on a page, a layout, a quick action or a tab: the bridge may then be obsolete), then <b>where the page is used</b>. A page still referenced should be migrated before deletion; a page with no incoming reference can be removed directly. Click a row to open it in the Explorer.</div>
+        <div class="card"><h4>Lightning Out bridges (VFP &rarr; Aura/LWC)</h4>
+          <div class="grp"><span class="tri">&#9660;</span><span class="nt vf">VisualforcePage</span><b>InvoicePrintPage</b></div>
+          <div class="names" style="flex-direction:column;gap:3px"><span>&#8627; <span class="nt lwc">LWC</span> invoicePreview <span class="nt" style="background:#1e8449">exposed in Lightning</span></span><span>used by: <span class="nt wl">WebLink</span> Invoice__c.Print_Invoice</span></div>
+          <div class="grp"><span class="tri">&#9654;</span><span class="nt vf">VisualforcePage</span>QuoteEditorVF</div>
+          <div class="grp"><span class="tri">&#9654;</span><span class="nt vf">VisualforcePage</span>AccountMapVF <span class="red">no reference</span></div>
+        </div>
+      </div>
+
+      <!-- ═════ Extractor gaps ═════ -->
+      <div class="view" id="v-gaps">
+        <div class="kpis"><div class="kpi"><b class="o">2</b><span>false dead (edges missed by an extractor)</span></div><div class="kpi"><b>2</b><span>gap families (dead type &larr; referrer type)</span></div></div>
+        <div class="info">Each group = a probable <b>extractor gap family</b>: same dead metadata type, same dominant referrer type according to Salesforce. A group with several nodes is worth investigating first (the same fix will often fix all its members). Hover the list of referrers for the detail Salesforce provided. These nodes are <b>never counted as alive</b>, but <b>do not delete them</b>.</div>
+        <div class="card"><h4>Extractor gaps by family (dead type &larr; dominant referrer type)</h4>
+          <div class="grp"><span class="tri">&#9660;</span><span class="red">1</span><span class="nt field">field</span> &larr; <span class="nt flow">Flow</span></div>
+          <div class="names" style="padding-left:6px"><span><span class="sq" style="background:#3e8e96"></span> Task.DueInNext7Days__c <span class="nt flow" style="margin-left:6px">9 ref</span></span></div>
+          <div class="grp"><span class="tri">&#9660;</span><span class="red">1</span><span class="nt flexi">flexipage</span> &larr; <span class="nt obj">CustomObject</span></div>
+          <div class="names" style="padding-left:6px"><span><span class="sq" style="background:#7b4a1e"></span> quote_record_page <span class="nt obj" style="margin-left:6px">1 ref</span></span></div></div>
+      </div>
+      </div>
+
+      <!-- ═════ Method notes (level) ═════ -->
+      <div id="notes-pane" style="display:none">
+        <b style="font-size:15px">Method notes</b>
+        <div class="note">What each Apex method is FOR, written by an AI and checked by you. <b>Keep</b> a note you agree with. <span class="lnk" onclick="var d=document.getElementById('mn-details');d.style.display=d.style.display==='none'?'':'none'">Details</span></div>
+        <div class="info" id="mn-details" style="display:none">
+          <b>A note says where to look, never where not to look.</b> It is a reading of the code, not a proof.<br>
+          The lines under a note (writes, calls) come from the graph, not from the AI: they are true on the current build even when the text is not.<br>
+          <b>Keep</b> appears only on a proposed note whose method is unchanged since it was written. It records your name and the date in the decision journal.<br>
+          A <b>stale</b> note was written for an older version of the method; ask the AI again to refresh it.
+        </div>
+        <div class="hbox" style="gap:8px;align-items:center;margin:6px 0">
+          <b style="font-size:10.5px">Show</b>
+          <span class="pill p-blu" data-tip="Written by the AI, on the current code. Nobody has kept it yet.">Proposed 38</span>
+          <span class="pill p-grn" data-tip="A person read it and kept it, on the current code.">Reviewed 112</span>
+          <span class="pill p-amb" data-tip="The method changed since the note was written: the text may be wrong.">Stale 6</span>
+          <span class="pill p-dim" data-tip="No method carries this name any more.">Orphaned 2</span>
+        </div>
+        <div class="hbox" style="gap:8px;align-items:center;margin:6px 0">
+          <b style="font-size:10.5px">Find</b>
+          <input class="cal-tf" placeholder="class, method, words of the note, field..." style="width:320px" readonly>
+        </div>
+        <div class="note"><b>158</b> note(s) in <b>24</b> class(es). Click a class to open it.</div>
+
+        <div class="mn-class">
+          <div class="mn-head"><span>&#9662;</span><b>InvoiceService</b><span style="color:#6b7c8c">4 note(s)</span><span class="pill p-tea" data-tip="Functional zone of the class">Billing</span></div>
+          <div class="mn-card">
+            <div class="top"><b>applyLateFees</b><span class="pill p-blu">Proposed</span><span style="flex:1"></span><button class="cal-btn btn-g" data-tip="I read this note and it is right: record it as reviewed, under my name.">Keep</button></div>
+            <div>Adds the late-payment fee to every unpaid invoice past its due date and marks it as overdue.</div>
+            <div class="facts">writes <code>Invoice__c.Late_Fee__c</code>, <code>Invoice__c.Status__c</code> &middot; calls 2 &middot; called by 1</div>
+          </div>
+          <div class="mn-card">
+            <div class="top"><b>computeTotals</b><span class="pill p-grn">Reviewed</span><span style="color:#6b7c8c">kept by j.lee@example.com on 2026-12-03</span></div>
+            <div>Recalculates the invoice amount, tax and total from its lines before the invoice is saved.</div>
+            <div class="facts">writes <code>Invoice__c.Amount__c</code>, <code>Invoice__c.Tax__c</code>, <code>Invoice__c.Total__c</code> &middot; called by 3</div>
+          </div>
+          <div class="mn-card">
+            <div class="top"><b>sendReminder</b><span class="pill p-amb">Stale</span></div>
+            <div>Sends the payment reminder e-mail to the billing contact of the account.</div>
+            <div class="facts">calls 1 &middot; called by 2</div>
+          </div>
+          <div class="mn-card">
+            <div class="top"><b>archiveOld</b><span class="pill p-dim">Orphaned</span></div>
+            <div>Moved invoices older than five years to the archive object.</div>
+            <div class="facts">maybe now <code>InvoiceArchiver.archive</code></div>
+          </div>
+        </div>
+        <div class="mn-class"><div class="mn-head"><span>&#9656;</span><b>AccountTriggerHandler</b><span style="color:#6b7c8c">7 note(s)</span><span class="pill p-tea">Customers</span></div></div>
+        <div class="mn-class"><div class="mn-head"><span>&#9656;</span><b>RenewalHandler</b><span style="color:#6b7c8c">5 note(s)</span><span class="pill p-tea">Contracts</span></div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function sw(id,idx){
+  var tp=document.getElementById(id);
+  tp.querySelectorAll('.m-tab').forEach(function(t,i){t.classList.toggle('act',i===idx)});
+  tp.querySelectorAll('.m-panel').forEach(function(p,i){p.classList.toggle('act',i===idx)});
+}
+function menu(id){
+  document.querySelectorAll('.menu-pop').forEach(function(m){ if(m.id!==id) m.classList.remove('open'); });
+  document.getElementById(id).classList.toggle('open');
+}
+document.addEventListener('click', function(ev){
+  if(!ev.target.closest('.menu-wrap')) document.querySelectorAll('.menu-pop').forEach(function(m){ m.classList.remove('open'); });
+});
+document.querySelectorAll('#views .vt[data-v]').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#views .vt').forEach(function(x){ x.classList.remove('act'); });
+    b.classList.add('act');
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'v-' + b.getAttribute('data-v')); });
+  });
+});
+document.querySelectorAll('#lvl span[data-l]').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#lvl span[data-l]').forEach(function(x){ x.classList.remove('act'); });
+    b.classList.add('act');
+    var notes = b.getAttribute('data-l') === 'notes';
+    document.getElementById('graph-pane').style.display = notes ? 'none' : '';
+    document.getElementById('notes-pane').style.display = notes ? '' : 'none';
+  });
+});
+</script>
+
+<!-- Key features modal -->
+<div id="modal-kf" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;border-radius:8px;padding:28px 32px;max-width:620px;width:90%;color:#1a2a35;box-shadow:0 8px 32px rgba(0,0,0,.3);max-height:90vh;overflow:auto">
+    <h3 style="margin:0 0 14px;color:#2980b9">&#9733; Key features</h3>
+    <ul style="margin:0;padding-left:20px;line-height:1.8">
+      <li><strong>One computation, many readers</strong> &mdash; <em>Recompute from org</em> retrieves the metadata and builds the graph; the other audit tabs read it offline instead of querying the org again.</li>
+      <li><strong>Built on production</strong> &mdash; the line beside the level switch says which org you are looking at. A sandbox linked to its production displays the production graph live; <em>Load linked prod</em> (licensed) makes a one-time copy, and <em>Unlink prod</em> returns the sandbox to its own graph.</li>
+      <li><strong>Org sharing</strong> &mdash; <em>Publish graph to org</em> (licensed) stores the graph in the org so colleagues can reuse it; <em>Load graph from org</em> (licensed) brings it back, and a yellow banner says when the org holds a newer graph than yours. <em>Share all artifacts</em> (licensed) moves the graph with the audits and the decisions.</li>
+      <li><strong>Levels</strong> &mdash; <em>Fields</em> (who reads or writes each field) and <em>Component + MCD</em> (classes, flows, pages&hellip; plus the data model between objects).</li>
+      <li><strong>Explorer</strong> &mdash; search any node, see what uses it and how (<code>reads</code>, <code>writes</code>, <code>validates</code>&hellip;), with a link-confidence filter, a source button per usage, <em>Transitive impact</em> and <em>Extract package</em>.</li>
+      <li><strong>Dead metadata</strong> &mdash; everything no entry point reaches, by type, with <em>cascade</em> detection, a Salesforce cross-check (<em>ref</em> badge) and a separate list of code kept alive only by tests. Managed-package components are never called dead.</li>
+      <li><strong>Clusters</strong> &mdash; a dead parent and all its dead descendants, so one deletion frees the whole chain.</li>
+      <li><strong>MCD risk</strong> &mdash; objects ranked by blast radius (records below, master-detail depth, cascade-delete reach, lock pressure, sharing) and the lookup cycles.</li>
+      <li><strong>Orphan tests, Legacy lightningOut and Extractor gaps</strong> &mdash; tests that cover nothing live, Visualforce pages that still bridge to Lightning components, and the places where the graph is blind.</li>
+      <li><strong>Method notes</strong> (licensed) &mdash; <em>Method notes (AI) &gt; Ask AI to write method notes...</em> prepares the Apex classes (trivial accessors and generated classes left out) and opens an AI session; <em>Load the AI answer...</em> imports its notes as proposals and shows what was written, refused and still to describe. In the <em>Method notes</em> level, read the notes by class, filter by state (Proposed, Reviewed, Stale, Orphaned) and click <em>Keep</em> on the ones that are right: your name and the date are recorded.</li>
+      <li><strong>Connect an LLM</strong> (licensed) &mdash; lets a command-line AI assistant work on this org from the graph and the audits, with the data kept on your machine. Without a licence the window still opens, only to remove what Calumet wrote earlier.</li>
+      <li><strong>Free and licensed</strong> &mdash; building the graph from the org and every view of this screen are free. Building from a sources folder or git, sharing the graph and handing it to an AI need a licence.</li>
+    </ul>
+    <div style="text-align:right;margin-top:18px"><button class="cal-btn btn-d" onclick="document.getElementById('modal-kf').style.display='none'">Close</button></div>
+  </div>
+</div>
+
+</body>
+</html>
