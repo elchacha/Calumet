@@ -1,5 +1,33 @@
-[version]v15.4[/version]
+[version]v15.5[/version]
 [history]
+v15.5 — 2026-12-27
+- IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
+- Security (Windows): the key that protects your org tokens is now bound to your Windows account instead of an identifier stored on the disk. Nothing to do, the conversion happens at the first start. An older version of Calumet can no longer open the converted key without your transfer password.
+- Renamed tabs: "VFPDeleteHelper" is now "ApexPage Deleter", "Field Security (FLS)" is now "Security", "Compare Orgs: Profiles & PermSets" is now "Profile System Permissions", "Compare All Profiles" is now "Compare Profiles · One Org".
+- Profile Changes: redesigned, with filters by type and a "Used by" column. It now finds every change when your Salesforce language is not English (most were silently missing before). Ambiguous labels are flagged and never written. The Retrieve folder is replaced only after you confirm.
+- Profile System Permissions: one grid per org, unexpected Excel values are refused with their cell, the Deploy folder is replaced only after you confirm.
+- Compare Profiles · One Org: real date of the local cache, "Used by" column, ticked profiles stay ticked when you filter, an incomplete read never replaces the cache.
+- Dep Graph: Build the graph from the org, a folder or a git branch: the source is chosen in the org configuration, tab "AI & sources". Building from a folder or git is free. The screen says what the branch lacks, and calls nothing safe to delete meanwhile.
+- Dep Graph: A sandbox linked to its production can compute its own graph without losing the link, and switch between the two graphs. It can also read its branch in the production's git repository.
+- Dep Graph: The Explorer shows the fields a permission set gives, and the permission sets and permission set groups that give a field.
+- Dep Graph: Every connected app is in the graph, and a named credential leads to the app it logs in through. Custom permissions of profiles are now included.
+- Dep Graph: Faster recompute: email templates are read again only when they changed. A very long Apex constant no longer stops the build.
+- Deploy: "Deactivate before deploy" also handles flows and Process Builder. It names each flow version to delete, tests the deletion before the real deployment and, if Salesforce still refuses it, offers another way to delete them.
+- Deploy: Refresh and "all tests" keep your list of tests. The simplified mode, which could not be turned on, is removed.
+- Retrieve: new layout, with the package on the left. Merging ZIP files asks for confirmation and says what is erased; the preview of a ZIP can no longer change your real package.
+- Deploy and Retrieve: An icon beside each option of both screens. Deploy: the "Purge deleted components (sandbox)" option is no longer cut off.
+- ChangeTracker: Search at the top, with an icon beside each option. Conflicts are the components you AND someone else modified, compared with your own account when no name is typed. The Custom Settings tab is removed.
+- Object Activity and ApexPage Deleter: Numbered steps, tables one above the other, and a confirmation before a list is replaced. A ticked object hidden by a filter stays ticked, and the screen says so.
+- Object Activity and ApexPage Deleter: Deleting an object also handles its record page, its flows and its quick actions in the right order. The check of files missing from package.xml no longer offers to delete files that package.xml declares.
+- Security: Three named searches (user and object, profile and object, custom field), each with its result on one page. An unknown name no longer searches everyone.
+- LoginAs: the next session is described before you click, the debug trace is off by default, and favorites show the username and profile read from the org. Inactive users are flagged.
+- CustomMetadata Updater: the Excel file is checked before anything is sent, deletions ask for confirmation, and Salesforce refusals are shown record by record.
+- Apex: four areas (Run Apex, Compare & inspect, REST client, LWC tools). Running Apex or sending a POST on a production org asks for confirmation. Classes present in only one org are compared too.
+- ConnectedApp: New type filter (Connected App, External Client App, Both) and coloured filters. The API calls page has an "Org code" tab: it shows the Apex classes of your org that call the app.
+- Org configuration and Salesforce links: "Use My Domain" puts the org's own domain in its url. On a sandbox, "My Domain settings" reads and deploys the login rules of the domain.
+- Org configuration and Salesforce links: Salesforce pages open with Calumet's session: no more login page asking for a username and password.
+- AI sessions: The AI report is now checked and displayed by Calumet: a missing or inconsistent answer is listed, ready to give back to the AI.
+
 v15.4 — 2026-12-21
 - IMPORTANT: after updating, rebuild the dependency graph once for each org (Dep Graph, full recompute): the graph built by the previous version is flagged as out of date.
 - Automation Radar: each conflict can now be fixed, postponed to a date or accepted, and the decision is kept in a journal next to the proof.
@@ -633,5 +661,5 @@ General
 - New OAuth 2.0 authentication flow available alongside the classic SOAP login.
 [/history]
 [update]dist/Calumet.jar[/update]
-[exe]dist/Calumet-15.4.exe[/exe]
+[exe]dist/Calumet-15.5.exe[/exe]
 [updaterVersion]4.2[/updaterVersion]
