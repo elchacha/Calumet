@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Object Activity &#8212; Calumet</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px}
+.push{margin-left:auto}
+.dim{font-size:11px;color:#555}
+.search{background:#EBF5FB;border:1px solid #9AABBF;border-radius:4px;padding:8px 10px 2px 10px;margin-bottom:8px}
+.sec{background:#fff;border:1px solid #C8DFE8;border-radius:6px;padding:8px 10px;margin-bottom:8px}
+.sec .cal-tbl{width:100%}
+.ttl{font-size:14px;color:#1A5276}
+.c{text-align:center}
+.ok,.ko,.src{display:inline-block;border-radius:4px;padding:0 8px;font-size:12px}
+.ok{background:#d5f0df;color:#145a32}.ko{background:#eef1f4;color:#5b6470}
+.src{background:#e3e8ed;color:#2C3E50}.src.ps{background:#d6eaf8;color:#1A5276}
+.pill{border:1px solid #9AABBF;border-radius:12px;padding:1px 9px;background:#fff;font-size:12px}
+.pill.on{background:#3d7a8a;border-color:#3d7a8a;color:#fff}
+.lnk{color:#1f6a9e;text-decoration:underline}
+.steps{display:flex;gap:6px;margin-bottom:8px}
+.step{flex:1;background:#fff;border:1px solid #C8DFE8;border-top:4px solid #C8DFE8;border-radius:5px;padding:4px 10px;font-size:12px}
+.step.done{border-top-color:#1e8449}.step.on{border-top-color:#2980b9;background:#EBF5FB}
+.cols{display:flex;gap:8px;margin-bottom:8px}.cols .sec{margin-bottom:0;min-width:0}
+</style>
+</head>
+<body class="tab-page">
+<div class="sum">
+  <div class="sum-title">
+    <h2>Object Activity</h2>
+    <span class="sum-badge">Tab 74</span>
+  </div>
+  <p class="sum-desc">
+    Find the objects nobody uses any more, check what still references them, and prepare the package that deletes them. The screen only reads the org.
+    <button class="cal-btn btn-d" style="margin-left:10px" onclick="document.getElementById('modal-kf').style.display='flex'">&#9733; Key features</button>
+  </p>
+</div>
+<div class="mockup-wrap"><div class="mockup">
+<div class="m-tabpane" id="tp0">
+  <div class="m-tabbar"><div class="m-tab act" onclick="sw('tp0',0)">Object Activity</div><div class="m-tab" onclick="sw('tp0',1)">Delete Helper</div><div class="m-tab" onclick="sw('tp0',2)">Ask AI</div></div>
+  <div class="m-body">
+<div class="m-panel act" id="tp0-0" style="padding:10px"><div class="steps"><div class="step done"><b>1 &#183; Analyse activity</b><br><span class="dim">279 objects counted</span></div><div class="step on"><b>2 &#183; Choose objects</b><br><span class="dim">Check the ones to delete</span></div><div class="step "><b>3 &#183; Handle references</b><br><span class="dim">What still uses them</span></div><div class="step "><b>4 &#183; Build work package</b><br><span class="dim">Review it, then write the files</span></div></div>
+<div class="search"><div class="line"><b class="ttl">Object activity</b><button class="cal-btn btn-d">Clear cache</button><span class="dim">From cache, 2026-11-18 09:42. Clear the cache to run a new analysis.</span></div>
+<div class="line"><b>Scope</b><span class="pill">All 279</span><span class="pill on">Custom, unmanaged 48</span><span class="pill">Standard 212</span><span class="pill">Managed 19</span><span><input class="cal-tf" style="width:220px" placeholder="Filter by object name" readonly></span></div>
+<div class="line"><b>Activity</b><span class="pill on">All 48</span><span class="pill">Empty 22</span><span class="pill">Stale 2y+ 5</span><span class="pill">Stale 1y 3</span><span class="pill">Stale 6m 1</span><span class="pill">Active 17</span></div></div>
+<div class="line"><b class="ttl">Choose objects to delete</b><span class="dim">Check the boxes to choose objects. Select cells to copy their values.</span><span><button class="cal-btn btn-g">Add 2 checked objects to Delete Helper &#8594;</button></span></div>
+<div class="tbl-wrap"><table class="cal-tbl" style="width:100%"><thead><tr><th></th><th>Object</th><th>Activity</th><th>Records</th><th>Last created</th><th>Last modified</th><th>Days inactive</th><th>Dependencies</th><th>Pointed at by</th></tr></thead><tbody><tr><td>&#9745;</td><td><b>Legacy_Import__c</b></td><td><span style="background:#64748b;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">Empty</span></td><td><div class="c">0</div></td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td><div class="c"><span class="lnk">2</span></div></td><td><div class="c">0</div></td></tr><tr><td>&#9745;</td><td><b>Survey_Result__c</b></td><td><span style="background:#64748b;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">Empty</span></td><td><div class="c">0</div></td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td><div class="c"><span class="lnk">5</span></div></td><td><div class="c">0</div></td></tr><tr><td>&#9744;</td><td><b>Region_Code__c</b></td><td><span style="background:#c0392b;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">Stale 2y+</span></td><td><div class="c">42</div></td><td>2019-03-12</td><td>2019-03-12</td><td>7y 292d</td><td><div class="c"><span class="lnk">5</span></div></td><td><span style="background:#2980b9;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">4 &#8212; reference table?</span></td></tr><tr><td>&#9744;</td><td><b>Trial_Request__c</b></td><td><span style="background:#c2570c;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">Stale 1y</span></td><td><div class="c">318</div></td><td>2024-09-14</td><td>2025-09-03</td><td>1y 115d</td><td><div class="c"><span class="lnk">2</span></div></td><td><div class="c">0</div></td></tr><tr><td>&#9744;</td><td><b>Project__c</b></td><td><span style="background:#1e8449;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">Active</span></td><td><div class="c">1480</div></td><td>2026-11-17</td><td>2026-12-18</td><td>9 days</td><td><div class="c"><span class="lnk">14</span></div></td><td><div class="c">0</div></td></tr></tbody></table></div></div>
+<div class="m-panel" id="tp0-1" style="padding:10px"><div class="steps"><div class="step done"><b>1 &#183; Analyse activity</b><br><span class="dim">279 objects counted</span></div><div class="step done"><b>2 &#183; Choose objects</b><br><span class="dim">2 items in the Delete table</span></div><div class="step on"><b>3 &#183; Handle references</b><br><span class="dim">4 references to add or check</span></div><div class="step "><b>4 &#183; Build work package</b><br><span class="dim">Review it, then write the files</span></div></div>
+<div class="sec"><div class="line"><b class="ttl">Delete table (2)</b><span class="dim">0 deletable</span><span><button class="cal-btn btn-b">Find and add orphans</button> <button class="cal-btn btn-d">Remove selected</button> <button class="cal-btn btn-d">Clear</button> <button class="cal-btn btn-d">How does this work?</button></span></div>
+<div class="tbl-wrap"><table class="cal-tbl" style="width:100%"><thead><tr><th>Type</th><th>Name</th><th>Records</th><th>Refs</th><th>Blocking</th><th>Deletion safety</th><th>Meta modified</th></tr></thead><tbody><tr><td>Object</td><td>Legacy_Import__c</td><td><div class="c">0</div></td><td><div class="c">3</div></td><td><div class="c">3</div></td><td><span style="background:#c0392b;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap"><u>REFERENCED</u></span></td><td>2023-02-10</td></tr><tr><td>Object</td><td>Survey_Result__c</td><td><div class="c">0</div></td><td><div class="c">6</div></td><td><div class="c">6</div></td><td><span style="background:#c0392b;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap"><u>REFERENCED</u></span></td><td>2022-11-04</td></tr></tbody></table></div></div>
+<div class="sec"><div class="line"><b class="ttl">References</b><span style="background:#16a34a;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">3 To delete</span><span style="background:#f39c12;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">2 To modify</span><span style="background:#0d9488;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">1 Delete?</span><span><span class="dim">Delete? threshold</span> <b>60</b> <button class="cal-btn btn-b">Explore reference tree</button></span></div>
+<div class="dim">Next: add the To delete and Manual rows, which may free others. Double-click a row to follow its references.</div>
+<div class="tbl-wrap"><table class="cal-tbl" style="width:100%"><thead><tr><th>Type</th><th>Component</th><th>Via</th><th>Action</th><th>Score</th><th>Meta modified</th></tr></thead><tbody><tr><td>ApexClass</td><td>SurveyReportController</td><td><span class="lnk">reads, uses (2)</span></td><td><span style="background:#f39c12;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">To modify</span></td><td></td><td>2024-03-02</td></tr><tr><td>ApexClass</td><td>LegacySyncBatch</td><td><span class="lnk">uses, reads (2)</span></td><td><span style="background:#16a34a;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">To delete</span></td><td></td><td>2021-05-27</td></tr><tr><td>ApexClass</td><td>SurveyHelper</td><td><span class="lnk">uses (1)</span></td><td><span style="background:#16a34a;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">To delete</span></td><td></td><td>2022-11-04</td></tr><tr><td>Flow</td><td>Survey_Reminder</td><td><span class="lnk">uses (1)</span></td><td><span style="background:#0d9488;color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:4px;white-space:nowrap">Delete? 90</span></td><td><div class="c">90</div></td><td>2021-08-19</td></tr></tbody></table></div></div>
+<div class="cols"><div class="search" style="flex:1;margin:0"><div class="line"><b>Safe additions</b><span><button class="cal-btn btn-g">&#8593; Add To delete + Manual (3)</button></span></div><div class="dim">All these rows, even hidden by a filter. Nothing else needs them. Manual ones become manual steps.</div></div>
+<div class="search" style="flex:1;margin:0"><div class="line"><b>Likely dead</b><span><button class="cal-btn btn-g">&#8593; Add Delete? (1)</button></span></div><div class="dim">All these rows, even hidden by a filter. Based on the score, not proven: marked ASSUMED, to validate before deploying.</div></div>
+<div class="search" style="flex:1;margin:0"><div class="line"><b>Your decision</b><span><button class="cal-btn btn-g">&#8593; Add selected</button></span></div><div class="dim">Selected rows only, whatever their action. Marked ASSUMED, to validate before deploying. Report types ask for a confirmation.</div></div></div>
+<div class="search"><div class="line"><b class="ttl">Work package</b><span class="dim">Shows what is deleted, what must be edited and the manual steps, then writes the files. Nothing is deleted or deployed in Salesforce.</span><span><button class="cal-btn btn-g">Review and build work package &#8594;</button></span></div></div></div>
+<div class="m-panel" id="tp0-2" style="padding:10px"><div class="dim">This tab opens once the work package is built. It shows the package (package.xml, the destructiveChanges files and the deletion brief) and, with a license, lets an AI session check the plan before anything is deployed. Without a license it is named Package.</div></div>
+  </div>
+</div>
+</div></div>
+<div id="modal-kf" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;border-radius:8px;padding:28px 32px;max-width:640px;width:90%;color:#1a2a35;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+    <h3 style="margin:0 0 14px;color:#2980b9">&#9733; Key features</h3>
+    <ul style="margin:0;padding-left:20px;line-height:1.6">
+      <li>Four steps: analyse the activity, choose objects, handle what references them, build the work package</li>
+      <li>The analysis is saved for each org. Clear the cache to count again: it takes several minutes on a large org</li>
+      <li>Scope and Activity filters work together, one choice in each row. The counts follow the other filters</li>
+      <li>Only the check boxes choose objects; selecting cells is for copying them. A checked object hidden by a filter is not added, and the screen says so</li>
+      <li>Dependencies: click a number to list the components, or the link icon to load it. Pointed at by: click the badge to see the lookups and what happens on delete</li>
+      <li>The Delete table holds what you want to delete. References lists everything outside it that still uses it</li>
+      <li>To delete: nothing else needs it. To modify: something that stays uses it. Delete?: likely dead, from its score. Manual: cannot go into a package, delete it by hand</li>
+      <li>The two bulk additions take every matching row, even hidden by a filter; Add selected takes only the selected rows. References are read again after each addition</li>
+      <li>Report types are never added in bulk: deleting one deletes every report built on it</li>
+      <li>Click a REFERENCED, TEST ONLY or DISPLAY ONLY badge to see only its blockers; click a Via cell to see only the rows it references. A blue strip above the table removes the filter</li>
+      <li>Find and add orphans adds what nothing would use any more once the Delete table is deleted</li>
+      <li>The additions and the orphans need the dependency graph: build it in Dep Graph</li>
+      <li>Building the work package writes files only. Nothing is deleted or deployed in Salesforce from this screen</li>
+    </ul>
+    <div style="text-align:right;margin-top:18px">
+      <button class="cal-btn btn-d" onclick="document.getElementById('modal-kf').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+<script>
+function sw(id,idx){
+  var tp=document.getElementById(id);
+  tp.querySelectorAll('.m-tab').forEach(function(t,i){t.classList.toggle('act',i===idx)});
+  tp.querySelectorAll('.m-panel').forEach(function(p,i){p.classList.toggle('act',i===idx)});
+}
+</script>
+</body>
+</html>

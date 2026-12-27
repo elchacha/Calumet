@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retrieve &#8212; Calumet</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px}
+.push{margin-left:auto}
+.dim{font-size:11px;color:#555}
+.search{background:#EBF5FB;border:1px solid #9AABBF;border-radius:4px;padding:8px 10px 2px 10px;margin-bottom:8px}
+.sec{background:#fff;border:1px solid #C8DFE8;border-radius:6px;padding:8px 10px;margin-bottom:8px}
+.sec .cal-tbl{width:100%}
+.ttl{font-size:14px;color:#1A5276}
+.c{text-align:center}
+.ok,.ko,.src{display:inline-block;border-radius:4px;padding:0 8px;font-size:12px}
+.ok{background:#d5f0df;color:#145a32}.ko{background:#eef1f4;color:#5b6470}
+.src{background:#e3e8ed;color:#2C3E50}.src.ps{background:#d6eaf8;color:#1A5276}
+.pill{border:1px solid #9AABBF;border-radius:12px;padding:1px 9px;background:#fff;font-size:12px}
+.pill.on{background:#3d7a8a;border-color:#3d7a8a;color:#fff}
+.lnk{color:#1f6a9e;text-decoration:underline}
+.steps{display:flex;gap:6px;margin-bottom:8px}
+.step{flex:1;background:#fff;border:1px solid #C8DFE8;border-top:4px solid #C8DFE8;border-radius:5px;padding:4px 10px;font-size:12px}
+.step.done{border-top-color:#1e8449}.step.on{border-top-color:#2980b9;background:#EBF5FB}
+.cols{display:flex;gap:8px;margin-bottom:8px}.cols .sec{margin-bottom:0;min-width:0}
+</style>
+</head>
+<body class="tab-page">
+<div class="sum">
+  <div class="sum-title">
+    <h2>Retrieve</h2>
+    <span class="sum-badge">Tab 2</span>
+  </div>
+  <p class="sum-desc">
+    Download the metadata listed in package.xml, check it, then prepare its deployment to another org.
+    <button class="cal-btn btn-d" style="margin-left:10px" onclick="document.getElementById('modal-kf').style.display='flex'">&#9733; Key features</button>
+  </p>
+</div>
+<div class="mockup-wrap"><div class="mockup">
+<div class="m-tabpane" id="tp0">
+  <div class="m-tabbar"><div class="m-tab act" onclick="sw('tp0',0)">Profiles</div><div class="m-tab" onclick="sw('tp0',1)">Layout assignments</div><div class="m-tab" onclick="sw('tp0',2)">API versions</div></div>
+  <div class="m-body">
+<div class="m-panel act" id="tp0-0" style="padding:10px"><div class="search"><div class="line"><button class="cal-btn btn-b"><b>Retrieve</b></button><b class="ttl">Retrieve metadata from Salesforce</b><span>&#9744; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1" fill="#3f4f66"/><rect x="3.500" y="4.500" width="9" height="5" fill="#9cc4e8"/><path d="M1 13h14" stroke="#3f4f66" stroke-width="1.600"/></svg>Send to VS Code after retrieve <button class="cal-btn btn-o">Open package.xml</button> <button class="cal-btn btn-o">Open retrieve folder</button></span></div>
+<div class="dim">orgs/myorg/retrieve/package.xml</div>
+<div class="dim">Retrieve clears the previous local results, then downloads what package.xml lists. package.xml and the tracked profile and layout changes are kept.</div></div>
+<div class="cols" style="align-items:flex-start"><div class="search" style="flex:0 0 34%;margin:0"><div class="line"><b class="ttl">Package</b><span class="dim">3 types</span><b class="push">10 members</b></div>
+<div class="line"><input class="cal-tf" style="flex:1" placeholder="Find a member or type" readonly><button class="cal-btn btn-b">Reload XML</button></div>
+<div class="line"><button class="cal-btn btn-d">Expand all</button><button class="cal-btn btn-d">Collapse all</button><span><button class="cal-btn btn-r">Remove selected</button></span></div>
+<div style="background:#fff;border:1px solid #b0bec5;padding:8px;line-height:1.7"><div>&#9662; ApexClass(5)</div><div style="padding-left:22px">AccountService</div><div style="padding-left:22px">ContactTriggerHandler</div><div style="padding-left:22px"><span style="color:#c0392b">LeadConversionHelper</span></div><div style="padding-left:22px">OpportunityLineItemUtil</div><div style="padding-left:22px">ProjectController</div><div>&#9662; ApexPage(2)</div><div style="padding-left:22px">ContractDeployment</div><div style="padding-left:22px">OnboardingPage</div><div>&#9662; CustomObject(3)</div><div style="padding-left:22px"><b>Contract_Line__c</b></div><div style="padding-left:22px"><b>Project__c</b></div><div style="padding-left:22px"><b>SLA__c</b></div></div>
+<div class="dim">Double-click a member to open it. Red: listed in package.xml, but its file is not in the retrieve folder.</div>
+<div class="line"><button class="cal-btn btn-b">Check dependencies</button><button class="cal-btn btn-b">Find missing dependencies</button></div></div>
+<div style="flex:1;min-width:0"><div class="search" style="margin-top:0"><div class="line"><span class="pill on">Profiles 3</span><span class="pill">Layout assignments 2</span><span class="pill">API versions 3</span></div>
+<div class="line"><b class="ttl">Profile changes</b><span><button class="cal-btn btn-g">Set access &#9662;</button> <button class="cal-btn btn-r">Remove changes</button></span></div><div class="dim">Changes tracked for the next retrieve, which adds them to the profiles. Set access rewrites the local profile files at once.</div><div class="tbl-wrap"><table class="cal-tbl" style="width:100%"><thead><tr><th>Profile</th><th>Parent</th><th>Object label</th><th>Type</th><th>Old value</th><th>New value</th><th>Modified by</th><th>Last modified</th></tr></thead><tbody><tr><td>Sales_Profile</td><td>Account</td><td>Account</td><td>Object Permissions</td><td>NoAccess</td><td><b>Read</b></td><td>John Doe</td><td>2026-04-22 09:14</td></tr><tr><td>Sales_Profile</td><td>Project__c.Status__c</td><td>Status</td><td>Field-Level Security</td><td>Read</td><td><b>Edit</b></td><td>John Doe</td><td>2026-04-22 09:16</td></tr><tr><td>Admin</td><td>AccountService</td><td>AccountService</td><td>Apex Permissions</td><td>Disabled</td><td><b>Enabled</b></td><td>Jane Smith</td><td>2026-04-21 14:02</td></tr></tbody></table></div></div>
+<div class="search"><div class="line"><b>VS Code workspace</b><span>&#9744; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M13.500 1.500L8 8" stroke="#8a5a24" stroke-width="1.600"/><path d="M6 6.500l3.500 3.500L6 14.500 1.500 14z" fill="#e0a83c"/></svg>Clean workspace before sending</span><span><button class="cal-btn btn-o">Send retrieved files now</button></span></div></div>
+<div class="search"><div class="line"><b>Project archives: Release-42</b><span><button class="cal-btn btn-r">Clear retrieve folder and merge ZIPs</button> <button class="cal-btn btn-g">Save as ZIP</button></span></div>
+<div class="line"><span>Preview a saved package</span><select class="cal-cb" style="width:160px" disabled><option></option></select></div></div></div></div>
+<div class="search"><div class="line"><b class="ttl">Prepare deployment</b><select class="cal-cb" style="width:150px" disabled><option>Staging</option></select><span>&#9745; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M13.500 1.500L8 8" stroke="#8a5a24" stroke-width="1.600"/><path d="M6 6.500l3.500 3.500L6 14.500 1.500 14z" fill="#e0a83c"/></svg>Clear target deploy folder before copying</span><span><span class="dim">After copying</span> &#9745; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><circle cx="6.500" cy="6.500" r="4" fill="#d6eaf8" stroke="#3f4f66" stroke-width="1.500"/><path d="M9.700 9.700l4.300 4.300" stroke="#3f4f66" stroke-width="2"/></svg>Open Control &#9744; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M14 2c-5 0-8 3-9.500 7L7 11.500C11 10 14 7 14 2z" fill="#5b8def"/><circle cx="10" cy="6" r="1.300" fill="#fff"/><path d="M4 10l-2 4 4-2z" fill="#e67e22"/></svg>Open Deploy <button class="cal-btn btn-g">Copy to deploy folder</button></span></div>
+<div class="dim">Copying first deletes everything in the deploy folder of Staging. Uncheck the box to keep its files and merge the two package.xml.</div></div></div>
+<div class="m-panel" id="tp0-1" style="padding:10px"><div class="search"><div class="line"><button class="cal-btn btn-b"><b>Retrieve</b></button><b class="ttl">Retrieve metadata from Salesforce</b><span>&#9744; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1" fill="#3f4f66"/><rect x="3.500" y="4.500" width="9" height="5" fill="#9cc4e8"/><path d="M1 13h14" stroke="#3f4f66" stroke-width="1.600"/></svg>Send to VS Code after retrieve <button class="cal-btn btn-o">Open package.xml</button> <button class="cal-btn btn-o">Open retrieve folder</button></span></div>
+<div class="dim">orgs/myorg/retrieve/package.xml</div>
+<div class="dim">Retrieve clears the previous local results, then downloads what package.xml lists. package.xml and the tracked profile and layout changes are kept.</div></div>
+<div class="cols" style="align-items:flex-start"><div class="search" style="flex:0 0 34%;margin:0"><div class="line"><b class="ttl">Package</b><span class="dim">3 types</span><b class="push">10 members</b></div>
+<div class="line"><input class="cal-tf" style="flex:1" placeholder="Find a member or type" readonly><button class="cal-btn btn-b">Reload XML</button></div>
+<div class="line"><button class="cal-btn btn-d">Expand all</button><button class="cal-btn btn-d">Collapse all</button><span><button class="cal-btn btn-r">Remove selected</button></span></div>
+<div style="background:#fff;border:1px solid #b0bec5;padding:8px;line-height:1.7"><div>&#9662; ApexClass(5)</div><div style="padding-left:22px">AccountService</div><div style="padding-left:22px">ContactTriggerHandler</div><div style="padding-left:22px"><span style="color:#c0392b">LeadConversionHelper</span></div><div style="padding-left:22px">OpportunityLineItemUtil</div><div style="padding-left:22px">ProjectController</div><div>&#9662; ApexPage(2)</div><div style="padding-left:22px">ContractDeployment</div><div style="padding-left:22px">OnboardingPage</div><div>&#9662; CustomObject(3)</div><div style="padding-left:22px"><b>Contract_Line__c</b></div><div style="padding-left:22px"><b>Project__c</b></div><div style="padding-left:22px"><b>SLA__c</b></div></div>
+<div class="dim">Double-click a member to open it. Red: listed in package.xml, but its file is not in the retrieve folder.</div>
+<div class="line"><button class="cal-btn btn-b">Check dependencies</button><button class="cal-btn btn-b">Find missing dependencies</button></div></div>
+<div style="flex:1;min-width:0"><div class="search" style="margin-top:0"><div class="line"><span class="pill">Profiles 3</span><span class="pill on">Layout assignments 2</span><span class="pill">API versions 3</span></div>
+<div class="line"><b class="ttl">Layout assignments</b><span><button class="cal-btn btn-r">Remove assignments</button></span></div><div class="dim">Changes found in the org. The next retrieve adds them to the profiles where they are missing.</div><div class="tbl-wrap"><table class="cal-tbl" style="width:100%"><thead><tr><th>Profile</th><th>Object</th><th>Record type</th><th>Old layout</th><th>New layout</th><th>Modified by</th><th>Last modified</th></tr></thead><tbody><tr><td>Admin</td><td>Account</td><td>Partner</td><td>Account Layout</td><td>Partner Layout</td><td>Jane Smith</td><td>2026-04-21 14:02</td></tr><tr><td>Sales_Profile</td><td>Project__c</td><td>Master</td><td>Project Layout</td><td>Project Sales Layout</td><td>John Doe</td><td>2026-04-22 09:20</td></tr></tbody></table></div></div>
+<div class="search"><div class="line"><b>VS Code workspace</b><span>&#9744; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M13.500 1.500L8 8" stroke="#8a5a24" stroke-width="1.600"/><path d="M6 6.500l3.500 3.500L6 14.500 1.500 14z" fill="#e0a83c"/></svg>Clean workspace before sending</span><span><button class="cal-btn btn-o">Send retrieved files now</button></span></div></div>
+<div class="search"><div class="line"><b>Project archives: Release-42</b><span><button class="cal-btn btn-r">Clear retrieve folder and merge ZIPs</button> <button class="cal-btn btn-g">Save as ZIP</button></span></div>
+<div class="line"><span>Preview a saved package</span><select class="cal-cb" style="width:160px" disabled><option></option></select></div></div></div></div>
+<div class="search"><div class="line"><b class="ttl">Prepare deployment</b><select class="cal-cb" style="width:150px" disabled><option>Staging</option></select><span>&#9745; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M13.500 1.500L8 8" stroke="#8a5a24" stroke-width="1.600"/><path d="M6 6.500l3.500 3.500L6 14.500 1.500 14z" fill="#e0a83c"/></svg>Clear target deploy folder before copying</span><span><span class="dim">After copying</span> &#9745; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><circle cx="6.500" cy="6.500" r="4" fill="#d6eaf8" stroke="#3f4f66" stroke-width="1.500"/><path d="M9.700 9.700l4.300 4.300" stroke="#3f4f66" stroke-width="2"/></svg>Open Control &#9744; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M14 2c-5 0-8 3-9.500 7L7 11.500C11 10 14 7 14 2z" fill="#5b8def"/><circle cx="10" cy="6" r="1.300" fill="#fff"/><path d="M4 10l-2 4 4-2z" fill="#e67e22"/></svg>Open Deploy <button class="cal-btn btn-g">Copy to deploy folder</button></span></div>
+<div class="dim">Copying first deletes everything in the deploy folder of Staging. Uncheck the box to keep its files and merge the two package.xml.</div></div></div>
+<div class="m-panel" id="tp0-2" style="padding:10px"><div class="search"><div class="line"><button class="cal-btn btn-b"><b>Retrieve</b></button><b class="ttl">Retrieve metadata from Salesforce</b><span>&#9744; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1" fill="#3f4f66"/><rect x="3.500" y="4.500" width="9" height="5" fill="#9cc4e8"/><path d="M1 13h14" stroke="#3f4f66" stroke-width="1.600"/></svg>Send to VS Code after retrieve <button class="cal-btn btn-o">Open package.xml</button> <button class="cal-btn btn-o">Open retrieve folder</button></span></div>
+<div class="dim">orgs/myorg/retrieve/package.xml</div>
+<div class="dim">Retrieve clears the previous local results, then downloads what package.xml lists. package.xml and the tracked profile and layout changes are kept.</div></div>
+<div class="cols" style="align-items:flex-start"><div class="search" style="flex:0 0 34%;margin:0"><div class="line"><b class="ttl">Package</b><span class="dim">3 types</span><b class="push">10 members</b></div>
+<div class="line"><input class="cal-tf" style="flex:1" placeholder="Find a member or type" readonly><button class="cal-btn btn-b">Reload XML</button></div>
+<div class="line"><button class="cal-btn btn-d">Expand all</button><button class="cal-btn btn-d">Collapse all</button><span><button class="cal-btn btn-r">Remove selected</button></span></div>
+<div style="background:#fff;border:1px solid #b0bec5;padding:8px;line-height:1.7"><div>&#9662; ApexClass(5)</div><div style="padding-left:22px">AccountService</div><div style="padding-left:22px">ContactTriggerHandler</div><div style="padding-left:22px"><span style="color:#c0392b">LeadConversionHelper</span></div><div style="padding-left:22px">OpportunityLineItemUtil</div><div style="padding-left:22px">ProjectController</div><div>&#9662; ApexPage(2)</div><div style="padding-left:22px">ContractDeployment</div><div style="padding-left:22px">OnboardingPage</div><div>&#9662; CustomObject(3)</div><div style="padding-left:22px"><b>Contract_Line__c</b></div><div style="padding-left:22px"><b>Project__c</b></div><div style="padding-left:22px"><b>SLA__c</b></div></div>
+<div class="dim">Double-click a member to open it. Red: listed in package.xml, but its file is not in the retrieve folder.</div>
+<div class="line"><button class="cal-btn btn-b">Check dependencies</button><button class="cal-btn btn-b">Find missing dependencies</button></div></div>
+<div style="flex:1;min-width:0"><div class="search" style="margin-top:0"><div class="line"><span class="pill">Profiles 3</span><span class="pill">Layout assignments 2</span><span class="pill on">API versions 3</span></div>
+<div class="line"><b class="ttl">API versions</b><span><button class="cal-btn btn-b">Rescan files</button> <button class="cal-btn btn-g">Update selected versions</button></span></div><div class="dim">Local files of retrieve/classes and retrieve/triggers that are behind the org. Updating writes the selected files.</div><div class="tbl-wrap"><table class="cal-tbl" style="width:100%"><thead><tr><th>Type</th><th>Name</th><th>API version</th></tr></thead><tbody><tr><td>Class</td><td>ProjectController</td><td><div class="c">50.0</div></td></tr><tr><td>Class</td><td>LeadConversionHelper</td><td><div class="c">52.0</div></td></tr><tr><td>Trigger</td><td>AccountTrigger</td><td><div class="c">57.0</div></td></tr></tbody></table></div></div>
+<div class="search"><div class="line"><b>VS Code workspace</b><span>&#9744; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M13.500 1.500L8 8" stroke="#8a5a24" stroke-width="1.600"/><path d="M6 6.500l3.500 3.500L6 14.500 1.500 14z" fill="#e0a83c"/></svg>Clean workspace before sending</span><span><button class="cal-btn btn-o">Send retrieved files now</button></span></div></div>
+<div class="search"><div class="line"><b>Project archives: Release-42</b><span><button class="cal-btn btn-r">Clear retrieve folder and merge ZIPs</button> <button class="cal-btn btn-g">Save as ZIP</button></span></div>
+<div class="line"><span>Preview a saved package</span><select class="cal-cb" style="width:160px" disabled><option></option></select></div></div></div></div>
+<div class="search"><div class="line"><b class="ttl">Prepare deployment</b><select class="cal-cb" style="width:150px" disabled><option>Staging</option></select><span>&#9745; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M13.500 1.500L8 8" stroke="#8a5a24" stroke-width="1.600"/><path d="M6 6.500l3.500 3.500L6 14.500 1.500 14z" fill="#e0a83c"/></svg>Clear target deploy folder before copying</span><span><span class="dim">After copying</span> &#9745; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><circle cx="6.500" cy="6.500" r="4" fill="#d6eaf8" stroke="#3f4f66" stroke-width="1.500"/><path d="M9.700 9.700l4.300 4.300" stroke="#3f4f66" stroke-width="2"/></svg>Open Control &#9744; <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M14 2c-5 0-8 3-9.500 7L7 11.500C11 10 14 7 14 2z" fill="#5b8def"/><circle cx="10" cy="6" r="1.300" fill="#fff"/><path d="M4 10l-2 4 4-2z" fill="#e67e22"/></svg>Open Deploy <button class="cal-btn btn-g">Copy to deploy folder</button></span></div>
+<div class="dim">Copying first deletes everything in the deploy folder of Staging. Uncheck the box to keep its files and merge the two package.xml.</div></div></div>
+  </div>
+</div>
+</div></div>
+<div id="modal-kf" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;border-radius:8px;padding:28px 32px;max-width:640px;width:90%;color:#1a2a35;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+    <h3 style="margin:0 0 14px;color:#2980b9">&#9733; Key features</h3>
+    <ul style="margin:0;padding-left:20px;line-height:1.6">
+      <li>Retrieve downloads from the org what package.xml lists. The files retrieved before are deleted first; package.xml and the tracked profile and layout changes are kept</li>
+      <li>Stop waiting only stops Calumet: Salesforce keeps preparing the retrieve, its result is not downloaded</li>
+      <li>Package: a member in red is listed in package.xml but has no file in the retrieve folder. Remove selected also deletes the local files</li>
+      <li>Check dependencies asks the org. Find missing dependencies uses the dependency graph, offline, and asks before adding anything to package.xml</li>
+      <li>Profiles, Layout assignments, API versions: a greyed pill has nothing to check</li>
+      <li>Set access changes the selected rows, all of the same type (objects, fields or Apex classes), and rewrites the local profile files at once. A right-click gives the same choices</li>
+      <li>Update selected versions writes in the local files the latest API version that both the org and Calumet support</li>
+      <li>VS Code workspace: shown for a VS Code project. Clean workspace before sending applies to both the automatic and the immediate send</li>
+      <li>Project archives: shown when a project is selected. Save as ZIP keeps the whole retrieve folder. While you preview a ZIP, the working package cannot be changed</li>
+      <li>Clear retrieve folder and merge ZIPs makes one package.xml out of several ZIPs. After a confirmation, everything in the retrieve folder is deleted, tracked profile and layout changes included</li>
+      <li>Copy to deploy folder prepares a deployment on this computer. Nothing is sent to Salesforce</li>
+    </ul>
+    <div style="text-align:right;margin-top:18px">
+      <button class="cal-btn btn-d" onclick="document.getElementById('modal-kf').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+<script>
+function sw(id,idx){
+  var tp=document.getElementById(id);
+  tp.querySelectorAll('.m-tab').forEach(function(t,i){t.classList.toggle('act',i===idx)});
+  tp.querySelectorAll('.m-panel').forEach(function(p,i){p.classList.toggle('act',i===idx)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConnectedApp — Calumet</title>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body class="tab-page">
+
+<div class="sum">
+  <div class="sum-title">
+    <h2>ConnectedApp</h2>
+    <span class="sum-badge">Tab 47</span>
+  </div>
+  <p class="sum-desc">
+    Every connected app and external client app of the org: who uses it, how many API calls it makes, whether an admin controls it, and whether the org's own code depends on it. Revoke user grants from the same screen.
+    <button class="cal-btn btn-d" style="margin-left:10px" onclick="document.getElementById('modal-kf').style.display='flex'">★ Key features</button>
+  </p>
+</div>
+
+<style>
+.ca47{display:inline-block;padding:1px 9px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
+.c47{text-align:center;white-space:nowrap}
+</style>
+
+<div class="mockup-wrap">
+  <div class="mockup">
+    <div class="anchor" style="padding:10px;gap:10px">
+
+      <!-- Applications -->
+      <div class="hbox" style="gap:8px;align-items:center">
+        <strong>Applications</strong>
+        <button class="cal-btn btn-b" data-tip="Reads every connected app and external client app of the org">Extract apps</button>
+      </div>
+      <div class="hbox" style="gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="cal-lbl">Filter applications</span>
+        <input class="cal-tf" style="width:240px" readonly placeholder="Search applications, types, labels...">
+        <span class="cal-lbl" style="color:#5a6b78">6 applications</span>
+        <span class="cal-lbl" style="margin-left:12px">Type</span><span class="ca47" style="background:#D6EAF8;color:#1A5276">Connected App</span><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">External Client App</span><span class="ca47" style="background:#E8DAEF;color:#5B2C6F">Both</span><span class="cal-lbl" style="margin-left:12px">Admin approval</span><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">Yes</span><span class="ca47" style="background:#EAEDED;color:#566573">No</span><span class="ca47" style="background:#EAEDED;color:#566573">&mdash;</span><span class="cal-lbl" style="margin-left:12px">Activity</span><span class="ca47" style="background:#D1F2EB;color:#0E6655">API calls, no grants</span><span class="ca47" style="background:#EAEDED;color:#566573">No API calls</span>
+      </div>
+<div class="tbl-wrap"><table class="cal-tbl"><thead><tr><th>App Name</th><th>Type</th><th>Label</th><th>Created</th><th>Created By</th><th>Last Used</th><th>Token uses</th><th>API calls</th><th>Users</th><th>Admin Approval</th><th>Pre-authorized for</th><th>Settings</th><th>Description</th></tr></thead><tbody>
+<tr><td>Billing Connector</td><td class="c47"><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">External Client App</span> <span data-tip="Called by the org's own code: a named credential of this org logs in through this app (Billing_API). Click for the chain, from the Apex classes up to the pages."><svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M3 7V5.500h8M9 3l2.800 2.500L9 8M13 9v1.500H5M7 8l-2.800 2.500L7 13" stroke="#2874a6" stroke-width="1.600" fill="none"/></svg></span></td><td>Billing Connector</td><td class="c47">2025-12-05</td><td>John Doe</td><td class="c47">2026-12-20</td><td class="c47">4</td><td class="c47">16,619</td><td class="c47">1</td><td class="c47"><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">Yes</span></td><td>Billing Integration (permission set)</td><td class="c47">&#9881;</td><td>Sends invoices to the billing system</td></tr>
+<tr><td>Nightly Backup</td><td class="c47"><span class="ca47" style="background:#D6EAF8;color:#1A5276">Connected App</span></td><td>Nightly Backup</td><td class="c47">2023-11-28</td><td>Jane Smith</td><td class="c47">2026-12-21</td><td class="c47">182</td><td class="c47">94,210</td><td class="c47">1</td><td class="c47"><span class="ca47" style="background:#EAEDED;color:#566573">No</span></td><td>Everyone can authorize</td><td class="c47">&#9881;</td><td>Copies the org data every night</td></tr>
+<tr><td>Reporting Bridge</td><td class="c47"><span class="ca47" style="background:#E8DAEF;color:#5B2C6F">Both</span></td><td>Reporting Bridge</td><td class="c47">2025-05-22</td><td>Jane Smith</td><td class="c47">2026-12-18</td><td class="c47">259</td><td class="c47">3,095</td><td class="c47">2</td><td class="c47"><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">Yes</span></td><td>&mdash;</td><td class="c47">&#9881;</td><td></td></tr>
+<tr><td>Stock Sync</td><td class="c47"><span class="ca47" style="background:#D6EAF8;color:#1A5276">Connected App</span></td><td>Stock Sync</td><td class="c47">2025-11-04</td><td>Alex Martin</td><td class="c47">2026-12-21</td><td class="c47">0</td><td class="c47">812</td><td class="c47">0</td><td class="c47"><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">Yes</span></td><td>System Administrator</td><td class="c47">&#9881;</td><td>Signs in as an integration: no user grant</td></tr>
+<tr><td>Salesforce CLI</td><td class="c47"><span class="ca47" style="background:#D6EAF8;color:#1A5276">Connected App</span></td><td></td><td class="c47">2026-01-30</td><td></td><td class="c47">2026-12-10</td><td class="c47">30</td><td class="c47">0</td><td class="c47">3</td><td class="c47"><span class="ca47" style="background:#EAEDED;color:#566573">&mdash;</span></td><td>&mdash;</td><td class="c47"></td><td></td></tr>
+<tr><td>Old Survey Tool</td><td class="c47"><span class="ca47" style="background:#D6EAF8;color:#1A5276">Connected App</span></td><td>Old Survey Tool</td><td class="c47">2021-09-09</td><td>John Doe</td><td class="c47">2025-07-16</td><td class="c47">1,228</td><td class="c47">0</td><td class="c47">4</td><td class="c47"><span class="ca47" style="background:#EAEDED;color:#566573">No</span></td><td>Everyone can authorize</td><td class="c47">&#9881;</td><td></td></tr>
+</tbody></table></div>
+
+      <!-- User grants -->
+      <div class="hbox" style="gap:8px;align-items:center;margin-top:8px">
+        <strong>User grants</strong>
+        <button class="cal-btn btn-b" data-tip="Reads one row per user and application">Extract grants</button>
+      </div>
+      <div class="hbox" style="gap:8px;align-items:center">
+        <span class="cal-lbl">All applications</span>
+        <button class="cal-btn btn-d" disabled data-tip="Select an application above to see only its grants; this button shows them all again">Clear selection</button>
+      </div>
+      <div class="hbox" style="gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="cal-lbl">Filter grants</span>
+        <input class="cal-tf" style="width:240px" readonly placeholder="Search users, profiles, dates, applications...">
+        <span class="cal-lbl" style="color:#5a6b78">4 grants</span>
+        <span class="cal-lbl" style="margin-left:12px">User status</span><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">Active</span><span class="ca47" style="background:#FADBD8;color:#922B21">Inactive</span><span class="cal-lbl" style="margin-left:12px">Idle</span><span class="ca47" style="background:#FDEBD0;color:#935116">Not used for 90+ days</span><span class="cal-lbl" style="margin-left:12px">Admin approval</span><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">Yes</span><span class="ca47" style="background:#EAEDED;color:#566573">No</span><span class="ca47" style="background:#EAEDED;color:#566573">&mdash;</span>
+      </div>
+<div class="tbl-wrap"><table class="cal-tbl"><thead><tr><th>Application</th><th>Created</th><th>Last Used</th><th>User</th><th>User Status</th><th>Profile</th><th>Token uses</th><th>Admin Approval</th></tr></thead><tbody>
+<tr><td>Nightly Backup</td><td class="c47">2023-11-28</td><td class="c47">2026-12-21</td><td>Integration User</td><td class="c47"><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">Active</span></td><td>System Administrator</td><td class="c47">182</td><td class="c47"><span class="ca47" style="background:#EAEDED;color:#566573">No</span></td></tr>
+<tr><td>Reporting Bridge</td><td class="c47">2025-05-22</td><td class="c47">2026-12-18</td><td>Jane Smith</td><td class="c47"><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">Active</span></td><td>Sales Manager</td><td class="c47">201</td><td class="c47"><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">Yes</span></td></tr>
+<tr><td>Old Survey Tool</td><td class="c47">2021-09-09</td><td class="c47">2025-07-16</td><td>Marc Dupont</td><td class="c47"><span class="ca47" style="background:#FADBD8;color:#922B21">Inactive</span></td><td>Sales User</td><td class="c47">1,044</td><td class="c47"><span class="ca47" style="background:#EAEDED;color:#566573">No</span></td></tr>
+<tr><td>Old Survey Tool</td><td class="c47">2022-02-14</td><td class="c47">2025-03-02</td><td>Alice Martin</td><td class="c47"><span class="ca47" style="background:#D5F5E3;color:#1E6B3A">Active</span></td><td>Support Agent</td><td class="c47">12</td><td class="c47"><span class="ca47" style="background:#EAEDED;color:#566573">No</span></td></tr>
+</tbody></table></div>
+      <div class="hbox" style="gap:8px;align-items:center;background:#F0F7FA;border-top:1px solid #C8DFE8;padding:6px 8px">
+        <span class="cal-lbl">No grants selected</span>
+        <span style="flex:1"></span>
+        <button class="cal-btn btn-r" disabled data-tip="Revokes the OAuth tokens of the selected rows: these users will have to authorize the app again">Revoke selected grants</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-kf" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;border-radius:8px;padding:28px 32px;max-width:520px;width:90%;color:#1a2a35;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+    <h3 style="margin:0 0 14px;color:#2980b9">★ Key features</h3>
+    <ul style="margin:0;padding-left:20px;line-height:1.8">
+      <li><strong>Applications and User grants</strong> on one screen: select an application above and the grants below show only its users; <em>Clear selection</em> shows them all again</li>
+      <li><strong>Type</strong> tells a Connected App from an External Client App; filter pills have the colour of the badges they filter on</li>
+      <li><strong>Token uses and API calls are two counts</strong>: a token use can be a sign-in with no API call, and an integration can call the API with no user grant. API calls come from the daily logs archived by Calumet</li>
+      <li><strong>Click the API calls</strong> of an app for its page: users, top resources, calls per day, and an <em>Org code</em> tab</li>
+      <li><strong><svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M3 7V5.500h8M9 3l2.800 2.500L9 8M13 9v1.500H5M7 8l-2.800 2.500L7 13" stroke="#2874a6" stroke-width="1.600" fill="none"/></svg> beside the type</strong>: the org's own code calls this app through a named credential. The Org code tab shows the Apex classes and what reaches them. Needs the dependency graph, which is free</li>
+      <li><strong>Admin Approval</strong> and <strong>Pre-authorized for</strong> show which apps any user can authorize, and which are limited to profiles or permission sets</li>
+      <li>Find <strong>unused access</strong> with the filters <em>No API calls</em>, <em>Inactive</em> users and <em>Not used for 90+ days</em></li>
+      <li><strong>Revoke selected grants</strong> cuts the access of the selected users without going to Setup</li>
+    </ul>
+    <div style="text-align:right;margin-top:18px">
+      <button class="cal-btn btn-d" onclick="document.getElementById('modal-kf').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

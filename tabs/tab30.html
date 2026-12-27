@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security &#8212; Calumet</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px}
+.push{margin-left:auto}
+.dim{font-size:11px;color:#555}
+.search{background:#EBF5FB;border:1px solid #9AABBF;border-radius:4px;padding:8px 10px 2px 10px;margin-bottom:8px}
+.sec{background:#fff;border:1px solid #C8DFE8;border-radius:6px;padding:8px 10px;margin-bottom:8px}
+.sec .cal-tbl{width:100%}
+.ttl{font-size:14px;color:#1A5276}
+.c{text-align:center}
+.ok,.ko,.src{display:inline-block;border-radius:4px;padding:0 8px;font-size:12px}
+.ok{background:#d5f0df;color:#145a32}.ko{background:#eef1f4;color:#5b6470}
+.src{background:#e3e8ed;color:#2C3E50}.src.ps{background:#d6eaf8;color:#1A5276}
+.pill{border:1px solid #9AABBF;border-radius:12px;padding:1px 9px;background:#fff;font-size:12px}
+.pill.on{background:#3d7a8a;border-color:#3d7a8a;color:#fff}
+.lnk{color:#1f6a9e;text-decoration:underline}
+</style>
+</head>
+<body class="tab-page">
+<div class="sum">
+  <div class="sum-title">
+    <h2>Security</h2>
+    <span class="sum-badge">Tab 30</span>
+  </div>
+  <p class="sum-desc">
+    See who can do what on an object or a field, and which profile or permission set grants it. The screen only reads the org.
+    <button class="cal-btn btn-d" style="margin-left:10px" onclick="document.getElementById('modal-kf').style.display='flex'">&#9733; Key features</button>
+  </p>
+</div>
+<div class="mockup-wrap"><div class="mockup">
+<div class="m-tabpane" id="tp0">
+  <div class="m-tabbar">
+    <div class="m-tab act" onclick="sw('tp0',0)">User &amp; object</div>
+    <div class="m-tab" onclick="sw('tp0',1)">Profile &amp; object</div>
+    <div class="m-tab" onclick="sw('tp0',2)">Custom field</div>
+  </div>
+  <div class="m-body">
+    <div class="m-panel act" id="tp0-0" style="padding:10px"><div class="search"><div class="line"><b>User</b><input class="cal-tf" style="width:230px" value="Jane Smith" placeholder="" readonly><b>Object</b><input class="cal-tf" style="width:230px" value="Bank Account(Bank_Account__c)" placeholder="" readonly><button class="cal-btn btn-b" data-tip="Load object, field and system permissions together">Load user permissions</button></div></div><div class="line who"><b class="ttl">Jane Smith</b><span class="dim">on</span><b>Bank_Account__c</b><span class="dim push">Jump to</span><span class="pill">Objects (4)</span><span class="pill">Fields (4)</span><span class="pill">System (4)</span></div><div class="sec"><div class="line"><b class="ttl">Object permissions</b><span class="src ps">4 rows</span><span class="dim push">Each row is what one source grants.</span></div><table class="cal-tbl"><thead><tr><th>Object API name</th><th>Source type</th><th>Source</th><th class=c>Create</th><th class=c>Read</th><th class=c>Edit</th><th class=c>Delete</th><th class=c>View all</th><th class=c>Edit all</th></tr></thead><tbody><tr><td>Bank_Account__c</td><td><span class="src ps">Permission set</span></td><td><span class="lnk" data-tip="Open this source in Salesforce Setup">Bank Account Validation &#8599;</span></td><td class="c"><span class="ko">&#10007;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ko">&#10007;</span></td><td class="c"><span class="ko">&#10007;</span></td><td class="c"><span class="ko">&#10007;</span></td></tr><tr><td>Bank_Account__c</td><td><span class="src ps">Permission set</span></td><td><span class="lnk" data-tip="Open this source in Salesforce Setup">Extra Rights Support &#8599;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td></tr><tr><td>Bank_Account__c</td><td><span class="src ps">Permission set</span></td><td><span class="lnk" data-tip="Open this source in Salesforce Setup">Create Bank Account &#8599;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ko">&#10007;</span></td><td class="c"><span class="ko">&#10007;</span></td><td class="c"><span class="ko">&#10007;</span></td></tr><tr><td>Bank_Account__c</td><td><span class="src">Profile</span></td><td><span class="lnk" data-tip="Open this source in Salesforce Setup">Support_Admin &#8599;</span></td><td class="c"><span class="ko">&#10007;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ko">&#10007;</span></td><td class="c"><span class="ko">&#10007;</span></td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ko">&#10007;</span></td></tr></tbody></table></div><div class="sec"><div class="line"><b class="ttl">Field permissions</b><span class="src ps">4 rows</span><span class="dim push">Only granted fields are listed, and never the required or system fields.</span></div><div class="line"><input class="cal-tf" style="width:220px" value="" placeholder="Filter by field or source..." readonly><span class="dim">Access</span><span class="pill on">All access (4)</span><span class="pill">Editable (2)</span><span class="dim">Source</span><span class="pill on">All sources (4)</span><span class="pill">Permission set (3)</span><span class="pill">Profile (1)</span></div><table class="cal-tbl"><thead><tr><th>Object API name</th><th>Field API name</th><th class=c>Read</th><th class=c>Edit</th><th>Source type</th><th>Source</th></tr></thead><tbody><tr><td>Bank_Account__c</td><td>Company_Id__c</td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ko">&#10007;</span></td><td><span class="src ps">Permission set</span></td><td><span class="lnk" data-tip="Open this source in Salesforce Setup">Bank Account Validation &#8599;</span></td></tr><tr><td>Bank_Account__c</td><td>State__c</td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td><span class="src ps">Permission set</span></td><td><span class="lnk" data-tip="Open this source in Salesforce Setup">Extra Rights Support &#8599;</span></td></tr><tr><td>Bank_Account__c</td><td>State__c</td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td><span class="src">Profile</span></td><td><span class="lnk" data-tip="Open this source in Salesforce Setup">Support_Admin &#8599;</span></td></tr><tr><td>Bank_Account__c</td><td>Account_Holder__c</td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ko">&#10007;</span></td><td><span class="src ps">Permission set</span></td><td><span class="lnk" data-tip="Open this source in Salesforce Setup">Bank Account Validation &#8599;</span></td></tr></tbody></table></div><div class="sec"><div class="line"><b class="ttl">System permissions</b><span class="src ps">4 rows</span><span class="dim push">Only from the sources listed in Object permissions.</span></div><div class="line"><input class="cal-tf" style="width:220px" value="" placeholder="Filter by permission or source..." readonly></div><table class="cal-tbl"><thead><tr><th>Permission API name</th><th>Label</th><th>Source type</th><th>Source</th></tr></thead><tbody><tr><td>RunReports</td><td>Run Reports</td><td><span class="src">Profile</span></td><td>Support_Admin</td></tr><tr><td>ModifyAllData</td><td>Modify All Data</td><td><span class="src ps">Permission set</span></td><td>Extra Rights Support</td></tr><tr><td>ViewAllData</td><td>View All Data</td><td><span class="src ps">Permission set</span></td><td>Extra Rights Support</td></tr><tr><td>SendEmail</td><td>Send Email</td><td><span class="src">Profile</span></td><td>Support_Admin</td></tr></tbody></table></div></div>
+    <div class="m-panel" id="tp0-1" style="padding:10px"><div class="search"><div class="line"><b>Profile</b><input class="cal-tf" style="width:230px" value="Support_Admin" placeholder="" readonly><b>Object</b><input class="cal-tf" style="width:230px" value="Bank Account(Bank_Account__c)" placeholder="" readonly><button class="cal-btn btn-b" data-tip="Load the fields this profile grants">Load profile field permissions</button></div></div><div class="sec"><div class="line"><b class="ttl">Field permissions</b><span class="src ps">2 rows</span><span class="dim push">Only granted fields are listed, and never the required or system fields.</span></div><table class="cal-tbl"><thead><tr><th>Field API name</th><th>Field label</th><th class=c>Read</th><th class=c>Edit</th><th>Source type</th><th>Source</th></tr></thead><tbody><tr><td>Company_Id__c</td><td>Company Id</td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ko">&#10007;</span></td><td><span class="src">Profile</span></td><td>Support_Admin</td></tr><tr><td>State__c</td><td>Status</td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td><span class="src">Profile</span></td><td>Support_Admin</td></tr></tbody></table></div></div>
+    <div class="m-panel" id="tp0-2" style="padding:10px"><div class="search"><div class="line"><b>Field</b><input class="cal-tf" style="width:200px" value="Bank_Account__c.State__c" placeholder="" readonly><b>Only profile</b><input class="cal-tf" style="width:120px" value="" placeholder="Empty = all" readonly><b>or only user</b><input class="cal-tf" style="width:120px" value="" placeholder="Empty = all" readonly><button class="cal-btn btn-b" data-tip="List the profiles and permission sets that grant this field">Load field permissions</button></div></div><div class="sec"><div class="line"><b class="ttl">Field permissions</b><span class="src ps">2 rows</span><span class="dim push">Only granted fields are listed, and never the required or system fields.</span></div><table class="cal-tbl"><thead><tr><th>Field API name</th><th>Field label</th><th class=c>Read</th><th class=c>Edit</th><th>Source type</th><th>Source</th></tr></thead><tbody><tr><td>State__c</td><td>Status</td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td><span class="src">Profile</span></td><td>Support_Admin</td></tr><tr><td>State__c</td><td>Status</td><td class="c"><span class="ok">&#10003;</span></td><td class="c"><span class="ok">&#10003;</span></td><td><span class="src ps">Permission set</span></td><td>Extra Rights Support</td></tr></tbody></table></div></div>
+  </div>
+</div>
+</div></div>
+<div id="modal-kf" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;border-radius:8px;padding:28px 32px;max-width:540px;width:90%;color:#1a2a35;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+    <h3 style="margin:0 0 14px;color:#2980b9">&#9733; Key features</h3>
+    <ul style="margin:0;padding-left:20px;line-height:1.8">
+      <li>Three searches: a user on an object, a profile on an object, or a custom field</li>
+      <li>One page for a user: object, field and system permissions, with shortcuts to each section</li>
+      <li>Each row names its source (profile or permission set) and what this source grants</li>
+      <li>Click a source, or double-click an object or field row, to open it in Salesforce Setup</li>
+      <li>Filter the rows by text, by editable access and by type of source; sort on any column</li>
+      <li>Limit a custom field search to one profile or to one user</li>
+      <li>Each search keeps its last result until you change org</li>
+    </ul>
+    <div style="text-align:right;margin-top:18px">
+      <button class="cal-btn btn-d" onclick="document.getElementById('modal-kf').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+<script>
+function sw(id,idx){
+  var tp=document.getElementById(id);
+  tp.querySelectorAll('.m-tab').forEach(function(t,i){t.classList.toggle('act',i===idx)});
+  tp.querySelectorAll('.m-panel').forEach(function(p,i){p.classList.toggle('act',i===idx)});
+}
+</script>
+</body>
+</html>

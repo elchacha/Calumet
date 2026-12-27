@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChangeTracker — Calumet</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+.search-panel{background:#EBF5FB;border:1px solid #9AABBF;border-radius:4px;padding:8px 10px;margin:8px;display:flex;flex-direction:column;gap:8px}
+.search-panel .line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search-panel .push,.view-bar .push{margin-left:auto}
+.search-panel b{font-size:12px}
+.dim{font-size:11px;color:#555}
+.view-bar{display:flex;align-items:center;gap:10px;padding:8px 8px 4px 8px}
+.right-panel{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.right-panel .m-tabpane{flex:1;display:flex;flex-direction:column;height:100%}
+.right-panel .m-body{flex:1;overflow:hidden}
+.right-panel .m-panel.act{display:flex;flex-direction:column;height:100%}
+.result-scroll{overflow-y:auto;max-height:330px;border:1px solid #9AABBF;border-radius:3px;margin:4px 8px 8px 8px}
+.conflict-warn{color:#c0392b;font-size:11px;font-weight:600;padding:8px 8px 4px 8px}
+.prog{display:flex;align-items:center;gap:6px;font-size:11px;color:#555}
+.prog .bar{width:130px;height:14px;border-radius:7px;background:#d5e0e8;overflow:hidden;flex:none}
+.prog .bar i{display:block;height:100%;width:62%;background:#2980b9}
+#popup-metadata{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;align-items:center;justify-content:center}
+#popup-metadata.open{display:flex}
+.popup-win{background:#F8F8F8;border:1px solid #9AABBF;border-radius:4px;width:760px;max-width:95vw;color:#1a2a35;box-shadow:0 8px 32px rgba(0,0,0,.4);display:flex;flex-direction:column;max-height:90vh}
+.popup-title{background:#D8E6EE;border-bottom:1px solid #9AABBF;padding:6px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:space-between}
+.popup-toolbar{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #d0dae4;background:#eef2f5}
+.popup-body{flex:1;overflow-y:auto;max-height:420px}
+.popup-footer{border-top:1px solid #9AABBF;padding:8px 10px;display:flex;gap:8px;justify-content:flex-end;background:#eef2f5}
+</style>
+</head>
+<body class="tab-page">
+
+<div class="sum">
+  <div class="sum-title">
+    <h2>ChangeTracker</h2>
+    <span class="sum-badge">Tab 4</span>
+  </div>
+  <p class="sum-desc">
+    Track metadata changes in the org. List what was modified in a date range, optionally for one user, then retrieve it.
+    <button class="cal-btn btn-d" style="margin-left:10px" onclick="document.getElementById('modal-kf').style.display='flex'">&#9733; Key features</button>
+  </p>
+</div>
+
+<div class="mockup-wrap">
+  <div class="mockup">
+    <div style="display:flex;flex-direction:column;height:700px;">
+
+      <!-- Search -->
+      <div class="search-panel">
+        <div class="line"><b style="font-size:14px">Find changes</b><span class="dim">Dates and times are in UTC. An empty end date means now.</span></div>
+        <div class="line">
+          <b>From</b>
+          <input class="cal-tf" value="21/04/2026" style="width:90px" readonly>
+          <input class="cal-tf" value="00:00:00" style="width:70px;text-align:center" readonly data-tip="Start time">
+          <b>To</b>
+          <input class="cal-tf" value="" style="width:90px" readonly>
+          <input class="cal-tf" value="00:00:00" style="width:70px;text-align:center" readonly data-tip="End time">
+          <b>Modified by</b>
+          <input class="cal-tf" value="" placeholder="Empty = everyone" style="width:170px" readonly data-tip="Available when &quot;My changes only&quot; is unticked">
+          <label class="cal-chk"><input type="checkbox" checked disabled> <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#4a6fa5"/><path d="M2 15c0-4 3-6 6-6s6 2 6 6z" fill="#4a6fa5"/></svg> My changes only</label>
+          <button class="cal-btn btn-b" data-tip="List the metadata modified in the period">Extract changes</button>
+        </div>
+        <div class="line">
+          <label class="cal-chk"><input type="checkbox" checked disabled> <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M1.5 4.500L8 1.500l6.500 3v7L8 14.500l-6.500-3z" fill="#c68642"/><path d="M1.500 4.500L8 7.500l6.500-3M8 7.500v7" stroke="#8a5a24" fill="none"/></svg> Exclude managed packages</label>
+          <label class="cal-chk"><input type="checkbox" disabled> <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><rect x="1.500" y="3.500" width="13" height="9.500" rx="1" fill="#5b8def"/><path d="M2 4.500l6 4.500 6-4.500" stroke="#fff" stroke-width="1.300" fill="none"/></svg> Include email templates and reports</label>
+          <label class="cal-chk"><input type="checkbox" checked disabled> <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M2 5h3.500a1.800 1.800 0 1 1 3 0H12v3.300a1.800 1.800 0 1 1 0 3V15H2z" fill="#5aa65a"/></svg> Include custom metadata records</label>
+          <label class="cal-chk"><input type="checkbox" checked disabled> <svg width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:3px" aria-hidden="true"><path d="M2 2h10l2 2v10H2z" fill="#3f4f66"/><rect x="5" y="2" width="6" height="4" fill="#dfe6ee"/><rect x="4" y="9" width="8" height="5" fill="#fff"/></svg> Use metadata cache</label>
+          <span class="dim" style="font-style:italic">Cache: 29/04/2026 08:12</span>
+        </div>
+        <span class="dim">Conflicts: 3 found, compared with the changes of John Doe. See the Conflicts tab.</span>
+        <div class="prog">
+          <div class="bar"><i></i></div>
+          <span>Retrieving ApexClass, ApexTrigger and Flow metadata...</span>
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <div class="right-panel">
+        <div class="m-tabpane" id="tp4">
+          <div class="m-tabbar">
+            <div class="m-tab act" onclick="sw('tp4',0)">Metadata (12)</div>
+            <div class="m-tab" onclick="sw('tp4',1)">Conflicts (3)</div>
+            <div class="m-tab" onclick="sw('tp4',2)">Profiles (7)</div>
+            <div class="m-tab" onclick="sw('tp4',3)">Layout assignments (2)</div>
+            <button class="cal-btn btn-o" data-tip="Open the file written by the last extraction">Open CSV</button>
+          </div>
+          <div class="m-body" style="padding:0">
+
+            <div class="m-panel act" id="tp4-0" style="padding:0">
+              <div class="view-bar"><span class="dim">Double-click a row to see the components that depend on it.</span>
+                <button class="cal-btn btn-r" data-tip="Remove the selected components from the package.xml of the retrieve folder. Nothing is deleted in the org.">Remove from package.xml</button></div>
+              <div class="result-scroll">
+                <table class="cal-tbl">
+                  <thead><tr>
+                    <th style="width:130px">Type</th><th style="width:250px">Name</th><th style="width:120px">Parent</th>
+                    <th style="width:80px;text-align:center">Dependents</th><th style="width:150px">Last modified</th><th style="width:150px">Modified by</th>
+                  </tr></thead>
+                  <tbody>
+                    <tr><td>ApexClass</td><td>AccountService</td><td></td><td style="text-align:center">14</td><td>2026-04-28 15:55:34</td><td>John Doe</td></tr>
+                    <tr><td>ApexClass</td><td>ContactTriggerHandler</td><td></td><td style="text-align:center">3</td><td>2026-04-28 15:55:36</td><td>John Doe</td></tr>
+                    <tr><td>ApexTrigger</td><td>ContactBeforeInsert</td><td></td><td style="text-align:center">2</td><td>2026-04-21 11:43:45</td><td>John Doe</td></tr>
+                    <tr><td>ApexPage</td><td>InvoicePreview</td><td></td><td style="text-align:center">0</td><td>2026-04-22 16:36:27</td><td>John Doe</td></tr>
+                    <tr><td>ValidationRule</td><td>Site_Prospect_Unassigned</td><td>Lead</td><td style="text-align:center">1</td><td>2026-04-28 11:00:13</td><td>John Doe</td></tr>
+                    <tr><td>Flow</td><td>Auto_Close_Cases</td><td></td><td style="text-align:center">0</td><td>2026-04-21 11:44:07</td><td>John Doe</td></tr>
+                    <tr><td>Flow</td><td>RoutingFlow</td><td></td><td style="text-align:center">4</td><td>2026-04-21 11:44:26</td><td>John Doe</td></tr>
+                    <tr><td>CustomField</td><td>Signed_Date__c</td><td>Opportunity</td><td style="text-align:center">11</td><td>2026-04-19 09:14:52</td><td>John Doe</td></tr>
+                    <tr><td>CustomField</td><td>Category__c</td><td>Account</td><td style="text-align:center">6</td><td>2026-04-18 14:30:11</td><td>John Doe</td></tr>
+                    <tr><td>CustomObject</td><td>Invoice__c</td><td></td><td style="text-align:center">27</td><td>2026-04-17 08:55:30</td><td>John Doe</td></tr>
+                    <tr><td>LightningComponentBundle</td><td>accountDashboard</td><td></td><td style="text-align:center">2</td><td>2026-04-20 16:45:00</td><td>John Doe</td></tr>
+                    <tr><td>PermissionSetGroup</td><td>SalesWorkspacePSG</td><td></td><td style="text-align:center">0</td><td>2026-05-01 00:07:45</td><td style="color:#888">Automated Process</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="m-panel" id="tp4-1" style="padding:0">
+              <div class="conflict-warn">Other users also modified these components. Review their changes before preparing your package.</div>
+              <div class="result-scroll" style="margin-top:0">
+                <table class="cal-tbl">
+                  <thead><tr><th style="width:111px">Type</th><th style="width:250px">Component</th><th style="width:160px">Also modified by</th><th style="width:180px">Recorded date</th></tr></thead>
+                  <tbody>
+                    <tr><td>ApexClass</td><td>AccountService</td><td style="color:#c0392b">Alice Example</td><td>2026-04-28 09:14:22</td></tr>
+                    <tr><td>ApexTrigger</td><td>ContactBeforeInsert</td><td style="color:#c0392b">Marc Example</td><td>2026-04-27 17:33:10</td></tr>
+                    <tr><td>ApexPage</td><td>InvoicePreview</td><td style="color:#c0392b">Admin User</td><td>2026-04-29 11:05:44</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="m-panel" id="tp4-2" style="padding:0">
+              <div class="view-bar"><span class="dim">Profile rights changed in the period, with the value before and after.</span>
+                <button class="cal-btn btn-r" data-tip="Remove the selected lines from the local file used by the retrieve">Remove selected changes</button></div>
+              <div class="result-scroll" style="margin:8px">
+                <table class="cal-tbl">
+                  <thead><tr>
+                    <th style="width:140px">Profile</th><th style="width:140px">Parent</th><th style="width:140px">ObjectLabel</th><th style="width:100px">Type</th>
+                    <th style="width:140px">ModifiedBy</th><th style="width:150px">LastModifiedDate</th><th style="width:110px">Old Value</th><th style="width:110px">New Value</th>
+                  </tr></thead>
+                  <tbody>
+                    <tr><td>Admin</td><td>Account</td><td>Account</td><td>fieldPerm</td><td>John Doe</td><td>2026-04-21 11:50:02</td><td>Read</td><td>Edit</td></tr>
+                    <tr><td>Admin</td><td>Opportunity</td><td>Opportunity</td><td>fieldPerm</td><td>John Doe</td><td>2026-04-21 11:50:02</td><td>none</td><td>Read</td></tr>
+                    <tr><td>Sales User</td><td>Lead</td><td>Lead</td><td>objectPerm</td><td>John Doe</td><td>2026-04-21 11:50:03</td><td>false</td><td>true</td></tr>
+                    <tr><td>Sales User</td><td>Contact</td><td>Contact</td><td>fieldPerm</td><td>John Doe</td><td>2026-04-21 11:50:03</td><td>Read</td><td>Edit</td></tr>
+                    <tr><td>Read Only</td><td>Case</td><td>Case</td><td>objectPerm</td><td>John Doe</td><td>2026-04-21 11:50:04</td><td>true</td><td>false</td></tr>
+                    <tr><td>Standard User</td><td>Invoice__c</td><td>Invoice</td><td>objectPerm</td><td>John Doe</td><td>2026-04-21 11:50:04</td><td>none</td><td>Read</td></tr>
+                    <tr><td>Standard User</td><td>Contract__c</td><td>Contract</td><td>fieldPerm</td><td>John Doe</td><td>2026-04-21 11:50:05</td><td>Read</td><td>Edit</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="m-panel" id="tp4-3" style="padding:0">
+              <div class="view-bar"><span class="dim">These layout assignments will be added to the profiles during the retrieve.</span>
+                <button class="cal-btn btn-r" data-tip="Remove the selected lines from the local file used by the retrieve">Remove selected assignments</button></div>
+              <div class="result-scroll" style="margin:4px 8px 8px 8px">
+                <table class="cal-tbl">
+                  <thead><tr>
+                    <th style="width:130px">Profile</th><th style="width:130px">Object</th><th style="width:130px">RecordType</th><th style="width:150px">Old Layout</th>
+                    <th style="width:150px">New Layout</th><th style="width:130px">LastModifyBy</th><th style="width:150px">LastModifyDate</th>
+                  </tr></thead>
+                  <tbody>
+                    <tr><td>Sales User</td><td>Account</td><td>Customer</td><td>Account-Account Layout</td><td>Account-Sales Layout v2</td><td>John Doe</td><td>2026-04-21 11:52:10</td></tr>
+                    <tr><td>Standard User</td><td>Opportunity</td><td>New Business</td><td>Opportunity-Standard Layout</td><td>Opportunity-New Business Layout</td><td>John Doe</td><td>2026-04-21 11:52:14</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Package preparation -->
+      <div class="search-panel"><div class="line">
+        <div><b>Prepare a package</b><br><span class="dim">Browse all the metadata of the org, whatever the dates above, and add some to an existing or a new package.xml.</span></div>
+        <button class="cal-btn btn-b" data-tip="Open the metadata browser"
+                onclick="document.getElementById('popup-metadata').classList.add('open')">Browse metadata</button>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Browse metadata popup -->
+<div id="popup-metadata">
+  <div class="popup-win">
+    <div class="popup-title">
+      <span>Extracting metadata from SandboxA</span>
+      <button class="cal-btn btn-d" style="font-size:11px" onclick="document.getElementById('popup-metadata').classList.remove('open')">Close</button>
+    </div>
+    <div class="popup-toolbar">
+      <span class="cal-lbl">type :</span>
+      <select class="cal-cb" style="width:140px" disabled><option>display All</option></select>
+      <label class="cal-chk"><input type="checkbox" disabled> Current User</label>
+      <label class="cal-chk"><input type="checkbox" checked disabled> hide managedPkg</label>
+      <div class="spacer"></div>
+      <span class="cal-lbl">filter</span>
+      <input class="cal-tf" style="width:180px" readonly>
+    </div>
+    <div class="popup-body">
+      <table class="cal-tbl">
+        <thead><tr><th style="width:160px">Type</th><th style="width:300px">Name</th><th style="width:160px">modified</th><th style="width:160px">modify by</th></tr></thead>
+        <tbody>
+          <tr><td>ApexClass</td><td>AccountService</td><td>2026-04-28 15:55:34</td><td>John Doe</td></tr>
+          <tr><td>ValidationRule</td><td>Lead:Site_Prospect_Unassigned</td><td>2026-04-28 11:00:13</td><td>John Doe</td></tr>
+          <tr><td>ApexPage</td><td>InvoicePreview</td><td>2026-04-22 16:36:27</td><td>John Doe</td></tr>
+          <tr><td>Flow</td><td>Auto_Close_Cases</td><td>2026-04-21 11:44:07</td><td>John Doe</td></tr>
+          <tr><td>FlowDefinition</td><td>Auto_Close_Cases</td><td>2026-04-21 11:44:07</td><td>John Doe</td></tr>
+          <tr><td>CustomField</td><td>Opportunity.Signed_Date__c</td><td>2026-04-19 09:14:52</td><td>John Doe</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="popup-footer">
+      <button class="cal-btn btn-g" data-tip="Add selected metadata items to the current package.xml">add to package.xml</button>
+      <button class="cal-btn btn-g" data-tip="Create a brand-new package.xml from the selected metadata">create new package.xml</button>
+      <button class="cal-btn btn-o" data-tip="Export the displayed list to a file">Export Result</button>
+    </div>
+  </div>
+</div>
+
+<!-- Key features modal -->
+<div id="modal-kf" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;border-radius:8px;padding:28px 32px;max-width:520px;width:90%;color:#1a2a35;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+    <h3 style="margin:0 0 14px;color:#2980b9">&#9733; Key features</h3>
+    <ul style="margin:0;padding-left:20px;line-height:1.8">
+      <li>Extract all metadata modified in the org between two dates and times</li>
+      <li>Restrict results to your own modifications or to a named user</li>
+      <li>Exclude managed-package metadata to focus on custom development</li>
+      <li>Conflicts tab: Apex classes, triggers, pages and layouts that someone else modified too. They are compared with the named user, or with your own account when no name is typed</li>
+      <li>Profile and layout assignment changes in their own tabs, with old and new values</li>
+      <li>Optionally include EmailTemplate, Report and CustomMetadata modifications</li>
+      <li>Open the generated CSV file at any time with "Open CSV"</li>
+      <li>Browse metadata to build or extend a package.xml from the whole org</li>
+      <li>Use metadata cache to reuse a previously fetched metadata snapshot instead of calling the org again</li>
+      <li>A progress bar and step line track the extraction; a log report opens only if a problem occurred</li>
+    </ul>
+    <div style="text-align:right;margin-top:18px">
+      <button class="cal-btn btn-d" onclick="document.getElementById('modal-kf').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function sw(id,idx){
+  var tp=document.getElementById(id);
+  tp.querySelectorAll('.m-tab').forEach(function(t,i){t.classList.toggle('act',i===idx)});
+  tp.querySelectorAll('.m-panel').forEach(function(p,i){p.classList.toggle('act',i===idx)});
+}
+</script>
+</body>
+</html>

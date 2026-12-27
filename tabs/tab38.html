@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ApexPage Deleter &#8212; Calumet</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px}
+.push{margin-left:auto}
+.dim{font-size:11px;color:#555}
+.search{background:#EBF5FB;border:1px solid #9AABBF;border-radius:4px;padding:8px 10px 2px 10px;margin-bottom:8px}
+.sec{background:#fff;border:1px solid #C8DFE8;border-radius:6px;padding:8px 10px;margin-bottom:8px}
+.sec .cal-tbl{width:100%}
+.ttl{font-size:14px;color:#1A5276}
+.c{text-align:center}
+.ok,.ko,.src{display:inline-block;border-radius:4px;padding:0 8px;font-size:12px}
+.ok{background:#d5f0df;color:#145a32}.ko{background:#eef1f4;color:#5b6470}
+.src{background:#e3e8ed;color:#2C3E50}.src.ps{background:#d6eaf8;color:#1A5276}
+.pill{border:1px solid #9AABBF;border-radius:12px;padding:1px 9px;background:#fff;font-size:12px}
+.pill.on{background:#3d7a8a;border-color:#3d7a8a;color:#fff}
+.lnk{color:#1f6a9e;text-decoration:underline}
+.steps{display:flex;gap:6px;margin-bottom:8px}
+.step{flex:1;background:#fff;border:1px solid #C8DFE8;border-top:4px solid #C8DFE8;border-radius:5px;padding:4px 10px;font-size:12px}
+.step.done{border-top-color:#1e8449}.step.on{border-top-color:#2980b9;background:#EBF5FB}
+.cols{display:flex;gap:8px;margin-bottom:8px}.cols .sec{margin-bottom:0;min-width:0}
+</style>
+</head>
+<body class="tab-page">
+<div class="sum">
+  <div class="sum-title">
+    <h2>ApexPage Deleter</h2>
+    <span class="sum-badge">Tab 38</span>
+  </div>
+  <p class="sum-desc">
+    Find the Visualforce pages nobody opens any more, check what depends on them, and prepare the package that deletes them. The screen only reads the org.
+    <button class="cal-btn btn-d" style="margin-left:10px" onclick="document.getElementById('modal-kf').style.display='flex'">&#9733; Key features</button>
+  </p>
+</div>
+<div class="mockup-wrap"><div class="mockup">
+<div class="m-tabpane" id="tp0">
+  <div class="m-tabbar">
+    <div class="m-tab act" onclick="sw('tp0',0)">ApexPage helper</div>
+    <div class="m-tab" onclick="sw('tp0',1)">Delete Helper</div>
+  </div>
+  <div class="m-body">
+    <div class="m-panel act" id="tp0-0" style="padding:10px"><div class="steps"><div class="step done"><b>1 &#183; Load usage</b><br><span class="dim">4 pages loaded</span></div><div class="step on"><b>2 &#183; Choose pages</b><br><span class="dim">Select the pages to review</span></div><div class="step "><b>3 &#183; Review dependencies</b><br><span class="dim">Find what uses them, and what can go too</span></div><div class="step "><b>4 &#183; Prepare package</b><br><span class="dim">Select a project first</span></div></div>
+<div class="search"><div class="line"><b class="ttl">Visualforce usage</b><button class="cal-btn btn-b">Read from cache</button><span class="dim">Extract the usage in Production first: sandboxes do not carry it. Any related sandbox can then read the cache.</span></div></div>
+<div class="line"><b>Last used</b><span class="pill on">All 4</span><span class="pill">PRE-2017 2</span><span class="pill">&gt; 2 yr 0</span><span class="pill">6-24 mo 2</span><span class="pill">&lt; 6 mo 0</span><span><input class="cal-tf" style="width:260px" placeholder="Filter by name, creator, date or modifier" readonly></span></div>
+<div class="line"><b class="ttl">Pages</b><span class="dim">4 pages</span><span><button class="cal-btn btn-g">Start review with 1 page &#8594;</button></span></div>
+<div class="tbl-wrap"><table class="cal-tbl" style="width:100%"><thead><tr><th>Page name</th><th>Last used</th><th>Created by</th><th>Created</th><th>Modified by</th><th>Modified</th></tr></thead><tbody><tr><td>BatchMassUpdateMeeting</td><td><span class="src ps">PRE-2017</span></td><td>Marc Example</td><td>9 y ago</td><td>Marc Example</td><td>9 y ago</td></tr><tr><td>StatusReport_RegionA</td><td><span class="src ps">PRE-2017</span></td><td>John Doe</td><td>10 y ago</td><td>John Doe</td><td>10 y ago</td></tr><tr><td>InMaintenance</td><td><span class="src ps">2025-06-01</span></td><td>Marc Example</td><td>9 y ago</td><td>Marc Example</td><td>2 y ago</td></tr><tr><td><b>StatusReport</b></td><td><span class="src ps">2025-07-24</span></td><td>Developer</td><td>11 y ago</td><td>John Doe</td><td>10 y ago</td></tr></tbody></table></div>
+<div class="dim">PRE-2017 also covers pages without any last-used date. Missing usage history does not prove that a page is unused.</div></div>
+    <div class="m-panel" id="tp0-1" style="padding:10px"><div class="steps"><div class="step done"><b>1 &#183; Load usage</b><br><span class="dim">4 pages loaded</span></div><div class="step done"><b>2 &#183; Choose pages</b><br><span class="dim">4 items in the Delete table</span></div><div class="step done"><b>3 &#183; Review dependencies</b><br><span class="dim">Last search: References (3)</span></div><div class="step on"><b>4 &#183; Prepare package</b><br><span class="dim">Check the XML, save the ZIP</span></div></div>
+<div class="search"><div class="line"><b class="ttl">3 &#183; Review dependencies</b><button class="cal-btn btn-b">Find references</button><button class="cal-btn btn-b">Find orphans</button><span class="dim">Each search replaces Findings.</span><span>&#9745; Expert mode</span></div>
+<div class="line"><b>Expert tools</b><button class="cal-btn btn-b">Find dependencies</button><button class="cal-btn btn-b">Find dependencies recursively</button><button class="cal-btn btn-b">Run full audit</button><span><button class="cal-btn btn-b">&#8592; Add all without dependencies</button></span></div></div>
+<div class="cols"><div class="sec" style="flex:1"><div class="line"><b class="ttl">Delete table (4)</b><span><button class="cal-btn btn-g">Move to Findings &#8594;</button></span></div><div class="tbl-wrap"><table class="cal-tbl" style="width:100%"><thead><tr><th>Type</th><th>Name</th><th>Last used</th></tr></thead><tbody><tr><td><span class="src">Page</span></td><td>StatusReport</td><td><span class="src ps">2025-07-24</span></td></tr><tr><td><span class="src">CustomTab</span></td><td>Status_Report</td><td>-</td></tr><tr><td><span class="src">Apex</span></td><td>CTRL_StatusReport</td><td>-</td></tr><tr><td><span class="src">StaticResource</span></td><td>CompanyLogo</td><td>-</td></tr></tbody></table></div></div>
+<div class="sec" style="flex:2"><div class="line"><b class="ttl">Findings (3)</b><button class="cal-btn btn-b">Analyze findings</button><span><button class="cal-btn btn-g">&#8592; Add selected</button> <button class="cal-btn btn-g">&#8592; Add good candidates</button> <button class="cal-btn btn-b">Badge legend</button></span></div>
+<div class="dim">References (3). These components use items of the Delete table: remove them too, or fix them before deploying.</div><div class="tbl-wrap"><table class="cal-tbl" style="width:100%"><thead><tr><th>Type</th><th>Name</th><th>Kind</th><th>Reco</th><th>Graph</th><th>Used by</th><th>Last used</th><th>&#8594; Uses</th></tr></thead><tbody><tr><td><span class="src">Apex</span></td><td><span class="lnk">StatusReportService</span></td><td>-&gt; uses</td><td>Fix</td><td>REFERENCED</td><td><div class="c">2</div></td><td><span class="src ps">2026-03-02</span></td><td>CTRL_StatusReport</td></tr><tr><td><span class="src">Layout</span></td><td><span class="lnk">Account Layout</span></td><td>-&gt; uses</td><td>Fix</td><td></td><td><div class="c">1</div></td><td>-</td><td>StatusReport</td></tr><tr><td><span class="src">Apex</span></td><td><span class="lnk">CTRL_StatusReport_Test</span></td><td>-&gt; uses</td><td>Delete</td><td></td><td><div class="c">0</div></td><td>-</td><td>CTRL_StatusReport</td></tr></tbody></table></div></div></div>
+<div class="search"><div class="line"><b class="ttl">4 &#183; Prepare package</b><span class="dim">4 items, saved under project evalApex</span><span><button class="cal-btn btn-o">Export Delete table CSV</button> <button class="cal-btn btn-o">Export selection JSON</button> <button class="cal-btn btn-b">Review destructive package &#8594;</button></span></div>
+<div class="dim">Every item of the Delete table goes into the package, even the rows hidden by a filter. Nothing is deployed from here.</div></div></div>
+  </div>
+</div>
+</div></div>
+<div id="modal-kf" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;border-radius:8px;padding:28px 32px;max-width:640px;width:90%;color:#1a2a35;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+    <h3 style="margin:0 0 14px;color:#2980b9">&#9733; Key features</h3>
+    <ul style="margin:0;padding-left:20px;line-height:1.6">
+      <li>Four steps: load the page usage, choose pages, review their dependencies, prepare the package</li>
+      <li>Page usage only exists in Production: extract it there once, then any related sandbox reads it from the cache</li>
+      <li>Start review (or a double-click) fills the Delete table. If a review is already in progress, a confirmation is asked before it is replaced</li>
+      <li>Find references: what uses the selected rows, and blocks their deletion. Find orphans: what nothing else uses any more</li>
+      <li>Expert mode adds a row of tools: dependencies, recursive dependencies, full audit and bulk add</li>
+      <li>Analyze findings fills the Reco column: Locked, Delete, Fix or Verify. It is a recommendation, not a deletion approval</li>
+      <li>Click the number in Used by to list the components that use a finding, and add them together to the Delete table</li>
+      <li>The Graph column gives the verdict of the dependency graph when one is built for the org; click it to see the references</li>
+      <li>The funnel of a row shows only the rows linked to it in the other table; remove the filter with the cross above that table</li>
+      <li>Double-click moves a row between the two tables; right double-click opens the source of an Apex class, trigger or page</li>
+      <li>The Delete table is saved for each org and comes back the next time</li>
+      <li>The package is a ZIP (destructiveChanges.xml and an empty package.xml) with a checklist. Calumet does not deploy it from this screen</li>
+    </ul>
+    <div style="text-align:right;margin-top:18px">
+      <button class="cal-btn btn-d" onclick="document.getElementById('modal-kf').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+<script>
+function sw(id,idx){
+  var tp=document.getElementById(id);
+  tp.querySelectorAll('.m-tab').forEach(function(t,i){t.classList.toggle('act',i===idx)});
+  tp.querySelectorAll('.m-panel').forEach(function(p,i){p.classList.toggle('act',i===idx)});
+}
+</script>
+</body>
+</html>

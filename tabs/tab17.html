@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login As — Calumet</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+.toolbar-row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 14px 8px;background:#f0f4f7;border-bottom:1px solid #c8d4dc}
+.field-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:7px 14px;background:#f8f9fa}
+.field-lbl{font-size:12px;color:#1a2a35;min-width:90px;font-weight:500}
+.hint-txt{font-size:11px;color:#607080;font-style:italic}
+.fav-dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:#27ae60;margin-right:5px;vertical-align:middle}
+</style>
+</head>
+<body class="tab-page">
+
+<!-- Summary card -->
+<div class="sum">
+  <div class="sum-title">
+    <h2>Login As</h2>
+    <span class="sum-badge">Tab 17</span>
+  </div>
+  <p class="sum-desc">
+    Open a Salesforce session as another user, without their password. Requires the "Login As" permission.
+    <button class="cal-btn btn-d" style="margin-left:10px" onclick="document.getElementById('modal-kf').style.display='flex'">&#9733; Key features</button>
+  </p>
+</div>
+
+<!-- Mockup -->
+<div class="mockup-wrap">
+  <div class="mockup" style="padding:10px;">
+    <div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;">
+      <span class="cal-lbl">Find a user</span>
+      <input class="cal-tf" value="Martin" style="width:300px" readonly data-tip="Name, username or email. Suggestions appear as you type.">
+      <button class="cal-btn btn-b" data-tip="Search the active users of the org">Search</button>
+    </div>
+    <div style="display:flex;gap:14px;align-items:flex-start">
+      <div style="flex:2">
+        <div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><b data-tip="The users you saved for this org">Favorites 3</b> <span data-tip="The users found by the last search">Search results 2</span>
+          <span><button class="cal-btn btn-d" data-tip="Search results show Add to favorites here">Remove from favorites</button></span></div>
+        <div class="tbl-wrap"><table class="cal-tbl">
+          <thead><tr><th>User</th><th>Username</th><th>Salesforce profile</th><th>Saved Chrome profile</th></tr></thead>
+          <tbody>
+            <tr data-tip="Double-click to open the session at once"><td>Alice Martin</td><td>alice.martin@acme.com</td><td>Sales User</td><td>Private</td></tr>
+            <tr data-tip="Double-click to open the session at once"><td>Claire Martin</td><td>claire.martin@acme.com</td><td>Support Agent</td><td>Work</td></tr>
+            <tr data-tip="Double-click to open the session at once"><td>Thomas Leblanc</td><td>thomas.leblanc@acme.com</td><td>System Administrator</td><td>Private</td></tr>
+          </tbody></table></div>
+      </div>
+      <div style="flex:1;border:1px solid #c8d4dc;border-radius:4px;padding:10px">
+        <b>Next session</b><br>Claire Martin
+        <div style="margin:6px 0">Open in <select class="cal-cb" disabled data-tip="A private window or a Chrome profile. A favorite brings its saved profile."><option>Work</option></select>
+          <button class="cal-btn btn-g" data-tip="Changing the profile alone does not modify the favorite">Save profile to favorite</button></div>
+        <div style="margin:6px 0">Record ID <input class="cal-tf" style="width:150px" readonly data-tip="Optional: land on this record. 15 or 18 characters."></div>
+        <label class="cal-chk" data-tip="Open the console instead of a record"><input type="checkbox" disabled> Open console</label>
+        <label class="cal-chk" data-tip="Reach the live community of the org as this user"><input type="checkbox" disabled> Open community</label>
+        <div style="margin:6px 0"><label class="cal-chk" data-tip="Off by default. Replaces every trace flag this user already has."><input type="checkbox" disabled> Create a debug trace for</label> 60 minutes</div>
+        <div style="margin:6px 0"><b>Chrome profile Work · home page</b></div>
+        <button class="cal-btn btn-b" data-tip="Green, and named Create trace and log in, when a debug trace is asked for">Log in</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function sw(id,idx){
+  var tp=document.getElementById(id);
+  tp.querySelectorAll('.m-tab').forEach(function(t,i){t.classList.toggle('act',i===idx)});
+  tp.querySelectorAll('.m-panel').forEach(function(p,i){p.classList.toggle('act',i===idx)});
+}
+</script>
+
+<!-- Key features modal -->
+<div id="modal-kf" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;border-radius:8px;padding:28px 32px;max-width:520px;width:90%;color:#1a2a35;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+    <h3 style="margin:0 0 14px;color:#2980b9">&#9733; Key features</h3>
+    <ul style="margin:0;padding-left:20px;line-height:1.8">
+      <li>The right panel always shows the next session: who, in which browser profile, where it lands, with or without a debug trace.</li>
+      <li><b>Log in</b> and a double-click do the same thing.</li>
+      <li>Each favorite has its own Chrome profile. Choosing another one is for this time only, unless you click <b>Save profile to favorite</b>.</li>
+      <li>The username and Salesforce profile of a favorite are read from the org, so they are always current. An inactive user is marked.</li>
+      <li>Two users with the same name are two favorites; the username tells them apart.</li>
+      <li>The debug trace is off by default. It replaces every trace flag the user already has, for the number of minutes you choose.</li>
+      <li>Record ID, console and community choose where the session lands. A user with a community license always lands in the community.</li>
+      <li>If something fails, the reason is written under the button.</li>
+    </ul>
+    <div style="text-align:right;margin-top:18px">
+      <button class="cal-btn btn-d" onclick="document.getElementById('modal-kf').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

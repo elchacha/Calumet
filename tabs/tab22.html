@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex — Calumet</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  /* Code editor mockup */
+  .apex-editor {
+    background: #000;
+    color: #d4d4d4;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 12px;
+    padding: 8px 0;
+    border-radius: 3px;
+    min-height: 160px;
+    overflow: auto;
+    border: 1px solid #333;
+  }
+  .apex-editor .line {
+    display: flex;
+    min-height: 18px;
+  }
+  .apex-editor .ln {
+    min-width: 32px;
+    text-align: right;
+    padding-right: 8px;
+    color: #555;
+    user-select: none;
+    border-right: 1px solid #222;
+    margin-right: 8px;
+  }
+  .apex-editor .kw  { color: #569cd6; }
+  .apex-editor .cls { color: #4ec9b0; }
+  .apex-editor .str { color: #ce9178; }
+  .apex-editor .cmt { color: #6a9955; }
+  .apex-editor .num { color: #b5cea8; }
+  /* Debug log panel */
+  .debug-log {
+    background: #000;
+    color: #22ee22;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 11px;
+    padding: 8px;
+    border-radius: 3px;
+    min-height: 120px;
+    border: 1px solid #1a3a1a;
+    overflow: auto;
+  }
+  .debug-log .dl-line {
+    line-height: 1.6;
+    white-space: pre;
+  }
+  .debug-log .dl-sep  { color: #888; }
+  .debug-log .dl-info { color: #22ee22; }
+  .debug-log .dl-warn { color: #e6c84a; }
+  .debug-log .dl-err  { color: #e74c3c; }
+  /* Log controls row */
+  .log-controls {
+    background: #dce8f0;
+    border-bottom: 1px solid #9ab;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    color: #1a2a35;
+  }
+  .log-controls label { display: flex; align-items: center; gap: 4px; cursor: default; }
+  .radio-group { display: flex; align-items: center; gap: 8px; }
+  /* Comparison diff colors */
+  .diff-older { color: #e67e22; }
+  .diff-newer { color: #27ae60; }
+  .diff-same  { color: #888; }
+  </style>
+</head>
+<body class="tab-page">
+
+<div class="sum">
+  <div class="sum-title">
+    <h2>Apex</h2>
+    <span class="sum-badge">Tab 22</span>
+  </div>
+  <p class="sum-desc">
+    Four tools for an Apex developer. <strong>Run Apex</strong> runs anonymous Apex, the whole editor or only the selection, and shows its log.
+    <strong>Compare &amp; inspect</strong> lists the classes and triggers that differ between two orgs, or that exist in only one of them, and opens
+    the detail of one class. <strong>REST client</strong> sends a GET or a POST to the org. <strong>LWC tools</strong> evaluates an Apex expression
+    as JSON and builds the address of a component. Every button that may write names the org, and asks for a confirmation when it is a production org.
+  </p>
+</div>
+
+</div>
+
+<div class="mockup-wrap">
+<div class="mockup"><div class="m-tabpane" id="tp22"><div class="m-tabbar"><div class="m-tab act" onclick="sw('tp22',0)">Run Apex</div><div class="m-tab" onclick="sw('tp22',1)">Compare &amp; inspect</div><div class="m-tab" onclick="sw('tp22',2)">REST client</div><div class="m-tab" onclick="sw('tp22',3)">LWC tools</div></div>
+<div class="m-body"><div class="m-panel act" id="tp22-0"><div style="padding:10px">
+<div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><b>Apex editor</b> <span style="color:#667;font-size:11px;">Select code to run only that selection.</span>
+<button class="cal-btn btn-d" data-tip="Wrap the selected code in System.debug(...), or remove it. Shortcut: Ctrl+S">Toggle System.debug</button>
+<span class="cal-lbl">Saved snippet</span><select class="cal-cb" style="width:190px" disabled><option>CleanupCriticalCases</option></select>
+<button class="cal-btn btn-g" data-tip="Save the whole editor on this computer under the name written on the left">Save snippet</button></div>
+<div class="apex-editor"><div class="line"><span class="ln">1</span><span>// Reassign critical cases to the support queue</span></div><div class="line"><span class="ln">2</span><span>List&lt;Case&gt; cases = [SELECT Id, OwnerId FROM Case WHERE Priority = 'Critical' AND IsClosed = false];</span></div><div class="line"><span class="ln">3</span><span>Group queue = [SELECT Id FROM Group WHERE Type = 'Queue' AND Name = 'Critical Support' LIMIT 1];</span></div><div class="line"><span class="ln">4</span><span>for (Case item : cases) { item.OwnerId = queue.Id; }</span></div><div class="line"><span class="ln">5</span><span>update cases;</span></div><div class="line"><span class="ln">6</span><span>System.debug('Updated ' + cases.size() + ' cases');</span></div></div>
+<div class="hbox" style="gap:8px;align-items:center;background:#fdf3e3;border-left:4px solid #e67e22;padding:6px 10px;margin:6px 0 10px;">
+<span style="background:#6b7778;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Entire editor, 6 lines</span> <label class="cal-chk" data-tip="Add a savepoint before the code and a rollback after it"><input type="checkbox" disabled> Roll back database changes</label>
+<span style="font-size:12px;">Production org : this code can change real data.</span>
+<button class="cal-btn btn-g" data-tip="Run the editor, or the selection. A confirmation is asked on a production org">Run all in PRD…</button></div>
+<div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><b>Execution log</b> <span style="background:#2980b9;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">PRD (PRODUCTION)</span> <span style="background:#6b7778;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Entire editor, 6 lines</span> <span style="background:#6b7778;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">No rollback</span>
+<span style="color:#667;font-size:11px;">Right-click a debug to open or copy it.</span></div>
+<div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">Filter entries</span><input class="cal-tf cal-grow" value="" placeholder="keep only the debugs that match" readonly>
+<label class="cal-chk" data-tip="Time, elapsed gap, level and class of each debug"><input type="checkbox" checked disabled> Show log context</label> <label class="cal-chk" data-tip="Where a click on 'at line NN' opens the source"><input type="checkbox" disabled> Use VS Code for source</label>
+<button class="cal-btn btn-d" data-tip="Open every long payload">Expand all</button> <button class="cal-btn btn-d" data-tip="Fold every long payload">Collapse all</button></div>
+<div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">Find in log</span><input class="cal-tf cal-grow" value="Updated" placeholder="" readonly><span class="cal-lbl">1/1</span>
+<button class="cal-btn btn-d" data-tip="Previous match (Shift+Enter)">Previous</button> <button class="cal-btn btn-d" data-tip="Next match (Enter)">Next</button></div>
+<div class="debug-log" style="min-height:60px"><div class="dl-line" style="color:#aaa">10:00:00.1 (+0.0 ms) [DEBUG] execute_anonymous_apex at line 6</div><div class="dl-line">  Updated 12 cases</div></div>
+</div></div><div class="m-panel" id="tp22-1"><div style="padding:10px">
+<div class="hbox" style="gap:8px;align-items:stretch;">
+<div style="flex:1"><div style="border:1px solid #9ab;border-radius:4px;background:#eef5fb;padding:8px 10px;margin-bottom:8px;"><b>Compare orgs</b><div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">Source</span><span style="background:#2980b9;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">PRD</span><span class="cal-lbl">Target</span>
+<select class="cal-cb" style="width:160px" disabled><option>Full</option></select><button class="cal-btn btn-b" data-tip="Read the classes and triggers of the two orgs and list what differs">Compare</button></div>
+<span style="color:#667;font-size:11px;">Classes and triggers whose code differs, or that exist in only one of the two orgs.</span></div></div>
+<div style="flex:1"><div style="border:1px solid #9ab;border-radius:4px;background:#eef5fb;padding:8px 10px;margin-bottom:8px;"><b>Inspect a class in PRD</b><div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><input class="cal-tf cal-grow" value="AccountService" placeholder="" readonly><button class="cal-btn btn-b" data-tip="Open the methods, dependencies and coverage of the class">Inspect class</button></div>
+<label class="cal-chk" data-tip="Compiles the class in the org first"><input type="checkbox" disabled> Recompile before analysis</label> <span style="background:#b9560b;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Leave off in production</span></div></div></div>
+<div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><b>Differences</b><span style="background:#3d7a8a;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">All 4</span><span class="cal-lbl">Classes 3</span><span class="cal-lbl">Triggers 1</span>
+<span style="width:12px"></span><span style="background:#3d7a8a;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Any difference</span><span class="cal-lbl">Different code 2</span><span class="cal-lbl">Only in PRD 1</span><span class="cal-lbl">Only in Full 1</span>
+<b style="margin-left:auto">4 differences</b></div>
+<div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">Name contains</span><input class="cal-tf cal-grow" value="" placeholder="Class or trigger name" readonly><span class="cal-lbl">Source modified by</span><input class="cal-tf cal-grow" value="" placeholder="User name" readonly>
+<span class="cal-lbl">Target modified by</span><input class="cal-tf cal-grow" value="" placeholder="User name" readonly></div>
+<div class="tbl-wrap"><table class="cal-tbl"><thead><tr><th>Name</th><th>Type</th><th>Difference</th><th>PRD modified</th><th>By</th><th>Full modified</th><th>By</th></tr></thead><tbody><tr><td>AccountService</td><td><span style="background:#2980b9;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Class</span></td><td><span style="background:#6b7778;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Different code</span></td><td>2026-12-21 09:14</td><td>John Doe</td><td>2026-11-30 16:02</td><td>Jane Smith</td></tr><tr><td>CaseTrigger</td><td><span style="background:#b9560b;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Trigger</span></td><td><span style="background:#6b7778;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Different code</span></td><td>2026-10-02 08:55</td><td>John Doe</td><td>2026-12-19 17:21</td><td>Alex Martin</td></tr><tr><td>LegacyPricing</td><td><span style="background:#2980b9;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Class</span></td><td><span style="background:#b9560b;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Only in target</span></td><td></td><td></td><td>2025-03-04 09:00</td><td>Alex Martin</td></tr><tr><td>NewQuoteService</td><td><span style="background:#2980b9;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Class</span></td><td><span style="background:#b9560b;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">Only in source</span></td><td>2026-12-22 10:00</td><td>John Doe</td><td></td><td></td></tr></tbody></table></div>
+<div class="hbox" style="gap:8px;align-items:center;margin-top:8px;"><b>1 selected</b><button class="cal-btn btn-b" data-tip="Side by side code of the selected row. A double-click does the same">View diff</button>
+<button class="cal-btn btn-o" data-tip="Write the selected rows in the package.xml of the retrieve folder of PRD, replacing the file">Export package.xml to PRD</button>
+<button class="cal-btn btn-o" data-tip="Same, for Full. Rows absent from that org are left out">Export package.xml to Full</button></div>
+</div></div><div class="m-panel" id="tp22-2"><div style="padding:10px">
+<div style="border:1px solid #9ab;border-radius:4px;background:#eef5fb;padding:8px 10px;margin-bottom:8px;"><div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span style="background:#2980b9;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">GET</span><b>/services/data/v66.0</b><input class="cal-tf cal-grow" value="/query?q=select Id, Name from Account limit 5" placeholder="" readonly>
+<button class="cal-btn btn-b" data-tip="Becomes a green Send POST as soon as there is a request body">Send GET to PRD</button></div>
+<b>Request body</b> <span style="color:#667;font-size:11px;">Empty : the call is a GET and reads. With a JSON body : it becomes a POST and may write in the org.</span>
+<textarea class="cal-ta" rows="3" readonly placeholder="Leave empty for a GET. Enter a JSON body for a POST."></textarea></div>
+<div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><b>Response</b> <span style="background:#2980b9;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">PRD (PRODUCTION)</span> <span style="background:#6b7778;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">GET</span> <span class="cal-lbl">/services/data/v66.0/query?q=select+Id%2C+Name+from+Account+limit+5</span></div>
+<textarea class="cal-ta" rows="9" readonly style="font-family:monospace;font-size:11px;">{
+  "totalSize" : 1,
+  "done" : true,
+  "records" : [ {
+    "Id" : "001000000000001AAA",
+    "Name" : "Acme Corporation"
+  } ]
+}</textarea>
+</div></div><div class="m-panel" id="tp22-3"><div style="padding:10px">
+<div class="hbox" style="gap:12px;align-items:flex-start;">
+<div style="flex:1"><b>Evaluate an Apex expression</b><div style="border:1px solid #9ab;border-radius:4px;background:#eef5fb;padding:8px 10px;margin-bottom:8px;">
+<textarea class="cal-ta" rows="2" readonly style="font-family:monospace;font-size:11px;">CaseController.getRecord('500000000000001AAA')</textarea>
+<div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><label class="cal-chk" data-tip="Indent the result"><input type="checkbox" disabled> Pretty-print JSON</label> <label class="cal-chk" data-tip="Leave out the empty fields"><input type="checkbox" checked disabled> Suppress nulls</label><span class="cal-lbl">JavaScript variable</span><input class="cal-tf cal-grow" value="caseRecord" placeholder="" readonly></div>
+<div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span style="color:#667;font-size:11px;">This runs Apex in the org : the method called may change data.</span><button class="cal-btn btn-g" data-tip="Run the expression and show what it returns, as JSON">Run expression in PRD…</button></div></div>
+<b>Result</b> <span style="background:#2980b9;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;">PRD (PRODUCTION)</span>
+<textarea class="cal-ta" rows="7" readonly style="font-family:monospace;font-size:11px;">let caseRecord={"Id":"500000000000001AAA","Subject":"Broken delivery"};</textarea></div>
+<div style="flex:1"><b>Build a component URL</b><div style="border:1px solid #9ab;border-radius:4px;background:#eef5fb;padding:8px 10px;margin-bottom:8px;"><div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">Component</span><b>c:</b><input class="cal-tf cal-grow" value="invoiceViewer" placeholder="" readonly></div><div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">1</span><input class="cal-tf cal-grow" value="recordId" placeholder="" readonly><input class="cal-tf cal-grow" value="001000000000001AAA" placeholder="" readonly></div><div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">2</span><input class="cal-tf cal-grow" value="mode" placeholder="" readonly><input class="cal-tf cal-grow" value="readOnly" placeholder="" readonly></div><div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">3</span><input class="cal-tf cal-grow" value="" placeholder="" readonly><input class="cal-tf cal-grow" value="" placeholder="" readonly></div><div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">4</span><input class="cal-tf cal-grow" value="" placeholder="" readonly><input class="cal-tf cal-grow" value="" placeholder="" readonly></div><div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">5</span><input class="cal-tf cal-grow" value="" placeholder="" readonly><input class="cal-tf cal-grow" value="" placeholder="" readonly></div><div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><span class="cal-lbl">6</span><input class="cal-tf cal-grow" value="" placeholder="" readonly><input class="cal-tf cal-grow" value="" placeholder="" readonly></div>
+<div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;"><label class="cal-chk" data-tip="Also open the address in the browser"><input type="checkbox" disabled> Open after generation</label><button class="cal-btn btn-b" data-tip="Build the /one/one.app# address of the component with its parameters">Generate URL</button></div></div>
+<b>Generated URL</b><textarea class="cal-ta" rows="3" readonly style="font-family:monospace;font-size:10px;">/one/one.app#eyJjb21wb25lbnREZWYiOiJjOmludm9pY2VWaWV3ZXIifQ==</textarea></div></div>
+</div></div></div></div></div>
+</div>
+
+<script>
+function sw(id,idx){
+  var tp=document.getElementById(id);
+  tp.querySelectorAll('.m-tab').forEach(function(t,i){t.classList.toggle('act',i===idx)});
+  tp.querySelectorAll('.m-panel').forEach(function(p,i){p.classList.toggle('act',i===idx)});
+}
+</script>
+</body>
+</html>

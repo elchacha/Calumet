@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CustomMetadata Updater — Calumet</title>
+<link rel="stylesheet" href="../shared.css">
+</head>
+<body class="tab-page">
+<div class="sum">
+  <div class="sum-title">
+    <h2>CustomMetadata Updater</h2>
+    <span class="sum-badge">Tab 53</span>
+  </div>
+  <p class="sum-desc">
+    Read the records of a Custom Metadata Type, export them to Excel, edit them offline, check what the file would change, then send it back to the org. Selected records can be exported or deleted.
+    <button class="cal-btn btn-d" style="margin-left:10px" onclick="document.getElementById('modal-kf').style.display='flex'">&#9733; Key features</button>
+  </p>
+</div>
+
+<div class="mockup-wrap">
+  <div class="mockup" style="padding:10px;">
+    <div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;">
+      <span class="cal-lbl">Custom metadata type</span>
+      <select class="cal-cb" style="width:380px" disabled data-tip="Editable list: type to narrow the types of the org. Picking a type loads its records."><option>Feature_Flag__mdt</option></select>
+      <button class="cal-btn btn-b" data-tip="Read the records of the type again">Load records</button>
+      <label class="cal-chk" data-tip="Include managed (namespaced) types such as ns__Name__mdt in the list"><input type="checkbox" disabled> Show managed</label>
+      <b style="margin-left:auto" data-tip="Every action works on this org and this type">Loaded from UAT · Feature_Flag__mdt</b>
+    </div>
+    <div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;">
+      <span class="cal-lbl">Excel</span>
+      <button class="cal-btn btn-o" data-tip="Write every record of the type to an .xlsx file, whatever the filter">Export all records</button>
+      <button class="cal-btn btn-o" data-tip="Write only the column headers, ready to be filled in">Export blank template</button>
+      <span><button class="cal-btn btn-b" data-tip="Read a file and show what it would write. Nothing is sent before you confirm.">Choose XLSX for upsert</button></span>
+    </div>
+    <div class="hbox" style="gap:8px;align-items:center;margin-bottom:6px;">
+      <b>Records</b>
+      <input class="cal-tf" style="width:260px;" value="checkout;true" readonly data-tip="Filters as you type, on all columns. Separate several terms with ; (all must match).">
+      <b>3 of 8 records</b>
+      <b>1 selected</b>
+      <button class="cal-btn btn-o" data-tip="Write the selected records to an .xlsx file">Export selected</button>
+      <button class="cal-btn btn-r" data-tip="Asks for confirmation with the org and the names, then deletes the records from the org">Delete selected</button>
+    </div>
+    <div class="tbl-wrap">
+      <table class="cal-tbl">
+        <thead><tr><th>DeveloperName</th><th>Label</th><th style="text-align:center">Is_Enabled__c</th><th style="text-align:center">Rollout_Percent__c</th><th>Description__c</th></tr></thead>
+        <tbody>
+          <tr><td>Checkout_NewFlow</td><td>Checkout NewFlow</td><td style="text-align:center">true</td><td style="text-align:center">100.0</td><td>New checkout screen flow</td></tr>
+          <tr><td>Checkout_GiftCards</td><td>Checkout GiftCards</td><td style="text-align:center">true</td><td style="text-align:center">25.0</td><td>Gift card payment option</td></tr>
+          <tr><td>Checkout_OneClick</td><td>Checkout OneClick</td><td style="text-align:center">true</td><td style="text-align:center">10.0</td><td>One-click reorder for returning customers</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin:18px 0 6px">After Choose XLSX for upsert</h3>
+    <div style="margin-bottom:6px"><b>This will write to UAT, type Feature_Flag__mdt : 1 to create, 1 to update.</b><br>Left out, no DeveloperName : Excel row 7</div>
+    <div class="tbl-wrap">
+      <table class="cal-tbl">
+        <thead><tr><th>Action</th><th>DeveloperName</th><th>Label</th><th style="text-align:center">Is_Enabled__c</th><th style="text-align:center">Rollout_Percent__c</th><th>Description__c</th></tr></thead>
+        <tbody>
+          <tr><td>Update</td><td>Checkout_OneClick</td><td>Checkout OneClick</td><td style="text-align:center">true</td><td style="text-align:center">50</td><td>(empty)</td></tr>
+          <tr><td>Create</td><td>Checkout_Express</td><td>Checkout Express</td><td style="text-align:center">false</td><td style="text-align:center">0</td><td>Express lane</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="text-align:right;margin-top:6px"><button class="cal-btn btn-b" data-tip="Review a different file">Choose another file</button> <button class="cal-btn btn-g" data-tip="Send these records to the org">Confirm upsert of 2 records</button></div>
+  </div>
+</div>
+
+<!-- Key features modal -->
+<div id="modal-kf" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;border-radius:8px;padding:28px 32px;max-width:520px;width:90%;color:#1a2a35;box-shadow:0 8px 32px rgba(0,0,0,.3)">
+    <h3 style="margin:0 0 14px;color:#2980b9">&#9733; Key features</h3>
+    <ul style="margin:0;padding-left:20px;line-height:1.8">
+      <li>Searchable type list: type part of a name to narrow the types; picking one loads its records. Managed types are hidden unless <b>Show managed</b> is ticked.</li>
+      <li>Live filter on all columns; separate terms with <b>;</b> to require all of them. The filter stays applied when the records are read again.</li>
+      <li><b>Choose XLSX for upsert</b> shows the target org, the records to create and to update, and the rows left out. Nothing is sent before <b>Confirm upsert</b>.</li>
+      <li>A file with an unknown column, a missing Label or the sheet of another type is refused, with every problem listed at once.</li>
+      <li>An empty cell clears the field in the org.</li>
+      <li><b>Delete selected</b>, Delete and Backspace ask for confirmation first. Records refused by Salesforce are listed with the reason.</li>
+      <li>Double-click a row to open that record in Salesforce Setup.</li>
+    </ul>
+    <div style="text-align:right;margin-top:18px">
+      <button class="cal-btn btn-d" onclick="document.getElementById('modal-kf').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function sw(id,idx){
+  var tp=document.getElementById(id);
+  tp.querySelectorAll('.m-tab').forEach(function(t,i){t.classList.toggle('act',i===idx)});
+  tp.querySelectorAll('.m-panel').forEach(function(p,i){p.classList.toggle('act',i===idx)});
+}
+</script>
+</body>
+</html>
